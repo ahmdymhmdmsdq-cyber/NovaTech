@@ -1,632 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1b">
-<meta name="description" content="NovaTech - مرکز نرم‌افزار، بازی و فناوری">
-<title>NovaTech | مرکز فناوری</title>
-
+<title>NovaTech | مرکز نرم‌افزار و بازی</title>
 <style>
-:root{
---bg:#080d1b;--panel:#111b30;--panel2:#1a2945;
---blue:#398cff;--purple:#9366ff;--text:#f3f6ff;
---muted:#a2b1c9;--border:#293b5b;--green:#36d6a0;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Tahoma,Arial,sans-serif;line-height:1.8
-}
-a{text-decoration:none;color:inherit}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{
-position:sticky;top:0;z-index:20;
-background:#080d1bee;backdrop-filter:blur(15px);
-border-bottom:1px solid var(--border)
-}
-.nav{
-max-width:1300px;margin:auto;padding:13px 20px;
-display:flex;align-items:center;justify-content:space-between;
-gap:15px;flex-wrap:wrap
-}
-.logo{font-size:27px;font-weight:bold}
-.logo span{color:#69aaff}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{font-size:12px;color:var(--muted)}
-nav a:hover{color:white}
-.hero{
-text-align:center;padding:80px 15px 60px;
-background:
-radial-gradient(ellipse at 50% 0%,#2b4387 0%,#111b35 45%,var(--bg) 80%)
-}
-.hero h1{font-size:clamp(32px,6vw,60px);margin:0}
-.hero h1 span{
-background:linear-gradient(90deg,#5cb4ff,#a47aff);
--webkit-background-clip:text;color:transparent
-}
-.hero p{color:var(--muted);max-width:700px;margin:12px auto 25px}
-.search{
-max-width:720px;margin:27px auto;
-display:flex;gap:7px;background:white;padding:7px;border-radius:14px
-}
-.search input{
-flex:1;min-width:0;border:0;outline:0;
-padding:12px;color:#17213a;background:transparent
-}
-.btn{
-border:0;border-radius:10px;padding:11px 19px;
-background:linear-gradient(110deg,var(--blue),var(--purple));
-color:white;font-weight:bold
-}
-.btn:hover{filter:brightness(1.15)}
-.btn.dark{background:#263958}
-.stats{
-display:flex;justify-content:center;gap:38px;
-flex-wrap:wrap;color:var(--muted);font-size:12px
-}
-.stats strong{display:block;color:white;font-size:23px}
-.container{max-width:1300px;margin:auto;padding:30px 20px}
-.section{margin-bottom:58px;scroll-margin-top:100px}
-.section-head{
-display:flex;align-items:center;justify-content:space-between;
-flex-wrap:wrap;gap:12px;margin-bottom:22px
-}
-.section-head h2{font-size:23px;margin:0}
-.section-head p{font-size:12px;color:var(--muted);margin:3px 0}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.filters select{
-background:var(--panel);color:white;
-border:1px solid var(--border);padding:10px;border-radius:9px
-}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
-gap:16px
-}
-.card{
-background:linear-gradient(145deg,var(--panel),#0d1629);
-border:1px solid var(--border);border-radius:17px;
-padding:18px;cursor:pointer;transition:.23s;min-width:0
-}
-.card:hover{
-transform:translateY(-5px);border-color:#5797ff;
-box-shadow:0 12px 30px #0005
-}
-.app-icon{
-width:58px;height:58px;object-fit:contain;
-background:white;border-radius:14px;padding:5px
-}
-.card h3{font-size:15px;margin:12px 0 3px}
-.card p{font-size:12px;color:var(--muted);min-height:43px;margin:5px 0}
-.tag{
-display:inline-block;font-size:10px;padding:3px 9px;
-border-radius:20px;color:#a4caff;background:#20375d
-}
-.card-bottom{
-display:flex;justify-content:space-between;
-align-items:center;gap:5px;margin-top:13px
-}
-.more{font-size:11px;color:#8ebaff}
-.empty{
-display:none;text-align:center;padding:30px;
-color:var(--muted);border:1px dashed var(--border);
-border-radius:15px
-}
-.banner{
-padding:28px;border-radius:18px;margin:30px 0;
-border:1px solid #40558d;
-background:linear-gradient(115deg,#182e5c,#30204e)
-}
-.banner h2{margin-top:0}
-.banner p{color:#c2cce0;font-size:13px}
-.quick-links{display:flex;gap:10px;flex-wrap:wrap}
-.quick-links a{
-background:#253d68;padding:9px 15px;
-border-radius:9px;font-size:12px
-}
-.notice{
-background:#102b29;border:1px solid #285b50;
-padding:14px;border-radius:12px;color:#c5f7e9;
-font-size:12px;margin:20px 0
-}
-.feedback{
-background:var(--panel);border:1px solid var(--border);
-padding:25px;border-radius:18px
-}
-.feedback p{font-size:12px;color:var(--muted)}
-.feedback input,.feedback textarea{
-width:100%;padding:13px;margin:8px 0;
-background:#0a1223;color:white;
-border:1px solid var(--border);border-radius:10px;outline:none
-}
-.feedback textarea{min-height:120px;resize:vertical}
-footer{
-border-top:1px solid var(--border);text-align:center;
-padding:35px 15px;color:var(--muted);font-size:12px
-}
-footer a{color:#8ebaff}
-.modal{
-display:none;position:fixed;inset:0;z-index:50;
-background:#000c;backdrop-filter:blur(8px);
-align-items:center;justify-content:center;padding:15px
-}
-.modal.show{display:flex}
-.modal-box{
-position:relative;background:#111b30;
-border:1px solid #405783;border-radius:19px;
-padding:25px;width:100%;max-width:590px;
-max-height:88vh;overflow-y:auto
-}
-.close{
-position:absolute;left:15px;top:12px;
-background:#263653;color:white;border:0;
-border-radius:8px;padding:5px 12px
-}
-.modal-head{display:flex;align-items:center;gap:15px;padding-left:60px}
-.modal-head img{
-width:65px;height:65px;object-fit:contain;
-background:white;border-radius:13px;padding:5px
-}
-.modal-box p,.modal-box li{color:#c1cce0;font-size:13px}
-.modal-box h3{font-size:16px}
-.modal-box ul{padding-right:20px}
-.download{
-display:block;text-align:center;margin-top:20px;
-padding:13px;background:linear-gradient(100deg,var(--blue),var(--purple));
-border-radius:10px;font-weight:bold
-}
-.small{font-size:11px;color:var(--muted)}
-@media(max-width:650px){
-.nav{justify-content:center}
-nav{justify-content:center;gap:11px}
-.hero{padding-top:45px}
-.container{padding:20px 13px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{padding:12px}
-.card h3{font-size:13px}
-.card p{font-size:11px}
-}
+:root{--bg:#080d1b;--panel:#111b30;--panel2:#17243c;--line:#263653;--blue:#398cff;--purple:#9366ff;--text:#f2f6ff;--muted:#aab8d0;--green:#42d6a0;--shadow:0 14px 40px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#203c69 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1220px,94%);margin:auto}.top{position:sticky;top:0;z-index:20;background:#080d1beF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;letter-spacing:.2px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;box-shadow:0 8px 25px #398cff55}.brandmark b{font-size:22px}.links{display:flex;gap:20px;color:var(--muted);font-size:14px}.links a:hover{color:white}.navbtn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:9px 14px;cursor:pointer}.hero{padding:54px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:#8dbbff;font-size:13px;font-weight:bold}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.3;margin:10px 0}.hero h1 span{background:linear-gradient(90deg,#62b4ff,#ad8cff);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px}.heroart{min-height:230px;border:1px solid #34517b;border-radius:26px;background:linear-gradient(140deg,#162e52,#171d3a 60%,#30204f);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}.orbit{width:170px;height:170px;border:1px solid #74b5ff66;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 60px #398cff33}.orbit strong{font-size:52px;background:linear-gradient(135deg,#65baff,#ad8cff);color:transparent;background-clip:text}.float{position:absolute;padding:9px 13px;background:#0c1830dd;border:1px solid #46628d;border-radius:12px;font-size:13px}.f1{top:24px;right:22px}.f2{bottom:24px;left:20px}.searchbox{display:flex;gap:9px;background:#111b30;border:1px solid #36517a;padding:8px;border-radius:16px;max-width:760px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px 12px}.searchbox button,.primary{border:0;border-radius:11px;background:linear-gradient(120deg,var(--blue),var(--purple));color:white;padding:11px 20px;font-weight:bold;cursor:pointer}.quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.chip{background:#17243c;border:1px solid var(--line);color:#c9d8f2;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer}.section{padding:30px 0}.secthead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.secthead h2{margin:0;font-size:23px}.secthead p{margin:4px 0 0;color:var(--muted);font-size:13px}.adrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ad{border:1px solid #394969;border-radius:18px;padding:18px;background:linear-gradient(120deg,#172943,#251d3e);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:105px}.ad small{color:#b6c8e5}.ad b{font-size:17px}.ad .tag{font-size:11px;border:1px solid #7183a5;border-radius:20px;padding:3px 9px;color:#c9d8f2}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:17px}.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:white;padding:9px 12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 13px;border-radius:10px;cursor:pointer}.tab.active{background:#1d3a65;color:#fff;border-color:#438fe9}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;align-items:stretch}.card{background:linear-gradient(155deg,#14213a,#10192b);border:1px solid var(--line);border-radius:17px;padding:14px;cursor:pointer;transition:.2s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#4d8bd9;box-shadow:0 14px 28px #0005}.appicon{width:64px;height:64px;border-radius:15px;background:#243654;display:grid;place-items:center;overflow:hidden;margin-bottom:10px;border:1px solid #405577}.appicon img{width:100%;height:100%;object-fit:contain;background:#fff;padding:7px}.fallback{display:grid;place-items:center;width:100%;height:100%;font-size:23px;font-weight:bold;color:#9ecaff}.card h3{font-size:14px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .meta{font-size:11px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}.card .size{color:#a9caff;margin-top:8px;font-size:11px}.detail{display:none;min-height:65vh;padding:28px 0}.detail.show{display:block}.homecontent.hide{display:none}.back{background:var(--panel);border:1px solid var(--line);color:#dbe8ff;border-radius:10px;padding:9px 14px;cursor:pointer;margin-bottom:18px}.detailbox{display:grid;grid-template-columns:230px 1fr;gap:25px;background:linear-gradient(145deg,#15233d,#101827);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}.detailicon{width:150px;height:150px;border-radius:28px;overflow:hidden;background:#fff;display:grid;place-items:center}.detailicon img{width:100%;height:100%;object-fit:contain;padding:16px}.detail h2{font-size:30px;margin:0 0 5px}.detail p{color:var(--muted)}.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.spec{background:#0d1729;border:1px solid var(--line);border-radius:12px;padding:11px}.spec small{display:block;color:var(--muted);font-size:11px}.spec b{font-size:13px}.install{background:#0d1729;border:1px solid var(--line);padding:14px;border-radius:14px}.download{display:inline-block;margin-top:15px}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px;border:1px dashed var(--line);border-radius:16px}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px;margin-top:35px}.notice{color:#f4d79b;font-size:12px;margin-top:10px}.counter{display:flex;gap:10px;flex-wrap:wrap}.counter span{background:#111b30;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:12px;color:#c5d5ee}
+@media(max-width:950px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.links{gap:10px}.hero{grid-template-columns:1fr}.heroart{min-height:180px}}
+@media(max-width:650px){.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:10px 0}.links{order:3;width:100%;overflow:auto;padding-bottom:5px}.links a{white-space:nowrap}.brand{font-size:20px}.hero{padding-top:32px}.heroart{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:11px}.adrow{grid-template-columns:1fr}.detailbox{grid-template-columns:1fr}.detailicon{width:100px;height:100px}.specs{grid-template-columns:1fr 1fr}.secthead h2{font-size:19px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="nav">
-<a class="logo" href="#home">Nova<span>Tech</span> ✦</a>
-<nav>
-<a href="#home">خانه</a>
-<a href="#software">کامپیوتر</a>
-<a href="#android">اندروید</a>
-<a href="#games">بازی‌ها</a>
-<a href="#windows">ویندوز</a>
-<a href="#ai">هوش مصنوعی</a>
-<a href="#contact">تماس با ما</a>
-</nav>
-</div>
-</header>
-
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#home" onclick="showHome()"><span class="brandmark"><b>N</b></span>NovaTech</a>
+<nav class="links"><a href="#home" onclick="showHome()">خانه</a><a href="#apps" onclick="showHome()">نرم‌افزارها</a><a href="#games" onclick="showHome()">بازی‌ها</a><a href="#ads" onclick="showHome()">تبلیغات</a><a href="#help" onclick="showHome()">راهنما</a></nav>
+<button class="navbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ بالا</button>
+</div></header>
+<main class="wrap">
+<div id="homeContent" class="homecontent">
 <section class="hero" id="home">
-<h1>به دنیای <span>NovaTech</span> خوش آمدید</h1>
-<p>مرکز نرم‌افزار، بازی، ابزارهای کامپیوتری و فناوری‌های جدید</p>
-
-<div class="search">
-<input id="searchInput" type="search"
-placeholder="نام برنامه یا بازی را جستجو کنید..."
-aria-label="جستجوی محصولات">
-<button class="btn" onclick="searchAll()">جستجو 🔍</button>
+<div><div class="eyebrow">مرکز دانلود و معرفی نرم‌افزار</div><h1>دنیای دیجیتال با <span>NovaTech</span></h1><p>نرم‌افزار و بازی مورد نیازت را سریع پیدا کن؛ مشخصات، حجم تقریبی، سازنده، منبع رسمی و راهنمای نصب را یک‌جا ببین.</p>
+<div class="searchbox"><input id="searchInput" type="search" placeholder="نام برنامه یا بازی را فارسی یا انگلیسی بنویس..." autocomplete="off"><button id="searchBtn">جستجو</button></div>
+<div class="quick"><button class="chip" onclick="quickSearch('واتساپ')">واتساپ</button><button class="chip" onclick="quickSearch('تلگرام')">تلگرام</button><button class="chip" onclick="quickSearch('پابجی')">پابجی</button><button class="chip" onclick="quickSearch('GTA')">GTA</button><button class="chip" onclick="quickSearch('کالاف')">کالاف دیوتی</button></div>
 </div>
-
-<div class="stats">
-<div><strong id="softwareCount">0</strong>نرم‌افزار</div>
-<div><strong id="gameCount">0</strong>بازی</div>
-<div><strong>24/7</strong>دسترسی</div>
-</div>
+<div class="heroart"><div class="orbit"><strong>N</strong></div><span class="float f1">برنامه‌های کاربردی</span><span class="float f2">بازی‌های محبوب</span></div>
 </section>
-
-<main class="container">
-
-<div class="notice">
-✦ دریافت برنامه‌ها از منابع رسمی و فروشگاه‌های معتبر انجام می‌شود. قبل از نصب هر فایل، سازنده و منبع آن را بررسی کنید.
+<section class="section" id="ads"><div class="secthead"><div><h2>پیشنهادهای تبلیغاتی</h2><p>جایگاه نمونه تبلیغات فرش و لوازم خانگی</p></div></div><div class="adrow">
+<div class="ad"><div><small>تبلیغات · فرش و دکور</small><br><b>فرش‌های زیبا برای خانه شما</b><br><small>جایگاه معرفی فروشگاه و محصولات فرش</small></div><span class="tag">جایگاه تبلیغ</span></div>
+<div class="ad"><div><small>تبلیغات · لوازم خانگی</small><br><b>تجهیزات و لوازم خانه</b><br><small>جایگاه معرفی محصولات و فروشگاه‌ها</small></div><span class="tag">جایگاه تبلیغ</span></div>
+</div></section>
+<section class="section" id="apps"><div class="secthead"><div><h2>نرم‌افزارهای ضروری</h2><p>فهرست کامل برنامه‌های ویندوز، اندروید، اجتماعی، ارتباطی و کاربردی</p></div><div class="counter"><span id="appCount">—</span></div></div>
+<div class="toolbar"><div class="tabs" id="appTabs"></div><select id="appPlatform"><option value="">همه دستگاه‌ها</option><option>Windows</option><option>Android</option></select><select id="appSort"><option value="default">ترتیب پیشنهادی</option><option value="az">نام: الف تا ی</option></select></div><div class="grid" id="appGrid"></div></section>
+<section class="section" id="games"><div class="secthead"><div><h2>بازی‌های محبوب</h2><p>فهرست بازی‌های آنلاین و آفلاین، موبایل و کامپیوتر</p></div><div class="counter"><span id="gameCount">—</span></div></div>
+<div class="toolbar"><div class="tabs" id="gameTabs"></div><select id="gamePlatform"><option value="">همه دستگاه‌ها</option><option>Windows</option><option>Android</option><option>Console</option></select><select id="gameSort"><option value="default">ترتیب پیشنهادی</option><option value="az">نام: الف تا ی</option></select></div><div class="grid" id="gameGrid"></div></section>
+<section class="section" id="help"><div class="secthead"><div><h2>راهنمای استفاده</h2><p>ساده، سریع و امن دانلود کن</p></div></div><div class="install"><b>چطور دانلود کنم؟</b><p>روی کارت برنامه یا بازی کلیک کن تا صفحه مشخصات باز شود. در آن‌جا حجم تقریبی، سازنده، سیستم‌عامل، منبع رسمی و روش نصب را می‌بینی. دکمه دریافت تو را به منبع رسمی یا فروشگاه معتبر می‌برد.</p><p class="notice">حجم‌ها تقریبی‌اند و با نسخه، دستگاه و به‌روزرسانی تغییر می‌کنند. برای امنیت، فایل‌ها را از منبع رسمی دریافت کن. NovaTech در این نسخه فایل‌های تجاری را خودش میزبانی نمی‌کند.</p></div></section>
 </div>
-
-<section class="section" id="software">
-<div class="section-head">
-<div>
-<h2>💻 نرم‌افزارهای کامپیوتر</h2>
-<p>ابزارهای ضروری برای لپ‌تاپ و ویندوز</p>
-</div>
-</div>
-<div class="filters">
-<select id="appFilter" onchange="filterApps()">
-<option value="all">همه دسته‌ها</option>
-<option value="مرورگر">مرورگر</option>
-<option value="فشرده‌سازی">فشرده‌سازی</option>
-<option value="برنامه‌نویسی">برنامه‌نویسی</option>
-<option value="طراحی">طراحی و رسانه</option>
-<option value="سیستم">ابزار سیستم</option>
-<option value="مدیریت دانلود">مدیریت دانلود</option>
-<option value="اداری">اداری</option>
-<option value="ارتباطات">ارتباطات</option>
-<option value="امنیت">امنیت و رمزعبور</option>
-<option value="آموزشی">آموزشی</option>
-</select>
-<button class="btn dark" onclick="resetAll()">نمایش همه</button>
-</div>
-<div class="grid" id="appGrid"></div>
-<div class="empty" id="appEmpty">برنامه‌ای پیدا نشد.</div>
-</section>
-
-<section class="section" id="android">
-<div class="section-head">
-<div>
-<h2>📱 برنامه‌های اندروید</h2>
-<p>برنامه‌های محبوب و کاربردی گوشی</p>
-</div>
-</div>
-<div class="grid" id="androidGrid"></div>
-<div class="empty" id="androidEmpty">برنامه‌ای پیدا نشد.</div>
-</section>
-
-<section class="section" id="games">
-<div class="section-head">
-<div>
-<h2>🎮 مرکز بازی‌های NovaTech</h2>
-<p>بازی‌های کامپیوتر و موبایل در دسته‌های مختلف</p>
-</div>
-</div>
-<div class="filters">
-<select id="gameFilter" onchange="filterGames()">
-<option value="all">تمام بازی‌ها</option>
-<option value="کامپیوتر">بازی کامپیوتر</option>
-<option value="موبایل">بازی موبایل</option>
-</select>
-</div>
-<div class="grid" id="gameGrid"></div>
-<div class="empty" id="gameEmpty">بازی‌ای پیدا نشد.</div>
-</section>
-
-<section class="banner section" id="windows">
-<h2>🪟 مرکز ویندوز</h2>
-<p>راهنما و دریافت سیستم‌عامل از سایت رسمی مایکروسافت.</p>
-<div class="quick-links">
-<a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">Windows 11</a>
-<a href="https://www.microsoft.com/software-download/windows10" target="_blank" rel="noopener">Windows 10</a>
-<a href="https://support.microsoft.com/windows" target="_blank" rel="noopener">راهنمای ویندوز</a>
-</div>
-</section>
-
-<section class="banner section" id="ai">
-<h2>🤖 هوش مصنوعی</h2>
-<p>ابزارهای هوشمند برای یادگیری، برنامه‌نویسی و تحقیق.</p>
-<div class="quick-links">
-<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
-<a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
-<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a>
-<a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
-<a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity</a>
-</div>
-</section>
-
-<section class="section" id="contact">
-<div class="section-head">
-<div>
-<h2>✉️ ارتباط با NovaTech</h2>
-<p>نظرات، پیشنهادها و مشکلات خود را ارسال کنید.</p>
-</div>
-</div>
-<div class="feedback">
-<h3>پیام خود را بنویسید</h3>
-<p>با ثبت پیام، صفحه ایجاد Issue در GitHub باز می‌شود تا بتوانید آن را ارسال کنید.</p>
-<form id="feedbackForm">
-<input id="visitorName" placeholder="نام شما" maxlength="60" required>
-<input id="visitorTitle" placeholder="موضوع پیام" maxlength="100" required>
-<textarea id="visitorMessage" placeholder="پیام یا مشکل خود را بنویسید..." maxlength="3000" required></textarea>
-<button class="btn" type="submit">ارسال پیام ↗</button>
-</form>
-<p>رمز عبور یا اطلاعات خصوصی خود را در پیام ننویسید.</p>
-<a class="small" href="https://github.com/ahmdymhmdmsdq-cyber/NovaTech/issues"
-target="_blank" rel="noopener">مشاهده پیام‌های کاربران ↗</a>
-</div>
-</section>
-
+<section class="detail" id="detailPage"><button class="back" onclick="showHome()">← برگشت به فهرست</button><div id="detailContent"></div></section>
 </main>
-
-<footer>
-<div class="logo">Nova<span>Tech</span> ✦</div>
-<p>فناوری در دستان شماست.</p>
-<p>© 2026 NovaTech | تمام حقوق محفوظ است.</p>
-<a href="#home">بازگشت به بالا ↑</a>
-</footer>
-
-<div class="modal" id="detailModal" onclick="outsideClose(event)">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">✕ بستن</button>
-<div id="detailContent"></div>
-</div>
-</div>
-
+<footer class="footer"><div class="wrap">© NovaTech · معرفی نرم‌افزار و بازی با ارجاع به منابع رسمی. <br>آمار کاربران آنلاین و تعداد نصب‌ها تا زمان اتصال سامانه آماری واقعی نمایش داده نمی‌شود.</div></footer>
 <script>
-const software=[
-["Google Chrome","گوگل کروم","google.com","مرورگر","Google","2008","مرورگر وب گوگل برای جستجو و وب‌گردی.","نصب‌کننده رسمی را دریافت و اجرا کنید.","https://www.google.com/chrome/"],
-["Mozilla Firefox","فایرفاکس","mozilla.org","مرورگر","Mozilla","2004","مرورگر آزاد با امکانات حریم خصوصی.","نسخه مناسب ویندوز را دریافت و نصب کنید.","https://www.mozilla.org/firefox/new/"],
-["Microsoft Edge","مایکروسافت اج","microsoft.com","مرورگر","Microsoft","2015","مرورگر وب مایکروسافت.","از سایت رسمی نسخه مناسب را دریافت کنید.","https://www.microsoft.com/edge/download"],
-["Brave Browser","بریو","brave.com","مرورگر","Brave Software","2016","مرورگر وب با ابزارهای حفظ حریم خصوصی.","نسخه ویندوز را از سایت رسمی نصب کنید.","https://brave.com/download/"],
-["Opera Browser","اپرا","opera.com","مرورگر","Opera","1995","مرورگر اینترنت با امکانات کاربردی.","نسخه رسمی را دریافت کنید.","https://www.opera.com/download"],
-["7-Zip","هفت زیپ","7-zip.org","فشرده‌سازی","Igor Pavlov","1999","فشرده‌سازی و بازکردن فایل‌ها.","نسخه مناسب ویندوز را نصب کنید.","https://www.7-zip.org/"],
-["WinRAR","وینرر","win-rar.com","فشرده‌سازی","win.rar GmbH","1995","مدیریت فایل‌های RAR و ZIP؛ دارای مجوز تجاری.","نسخه رسمی و شرایط مجوز را بررسی کنید.","https://www.win-rar.com/"],
-["VLC Media Player","وی ال سی","videolan.org","طراحی","VideoLAN","2001","پخش‌کننده رایگان و متن‌باز صوت و تصویر.","نصب‌کننده رسمی را دریافت کنید.","https://www.videolan.org/vlc/"],
-["Visual Studio Code","وی اس کد","code.visualstudio.com","برنامه‌نویسی","Microsoft","2015","ویرایشگر کد برای برنامه‌نویسی.","نسخه مناسب ویندوز را نصب کنید.","https://code.visualstudio.com/"],
-["Notepad++","نوت پد پلاس پلاس","notepad-plus-plus.org","برنامه‌نویسی","Don Ho","2003","ویرایشگر متن و کد.","از سایت رسمی دریافت کنید.","https://notepad-plus-plus.org/downloads/"],
-["Git","گیت","git-scm.com","برنامه‌نویسی","Git Project","2005","مدیریت نسخه‌های پروژه‌های برنامه‌نویسی.","نسخه رسمی سیستم خود را نصب کنید.","https://git-scm.com/downloads"],
-["Python","پایتون","python.org","برنامه‌نویسی","Python Software Foundation","1991","زبان برنامه‌نویسی محبوب.","نسخه رسمی را دریافت کنید.","https://www.python.org/downloads/"],
-["Android Studio","اندروید استودیو","developer.android.com","برنامه‌نویسی","Google","2013","محیط ساخت برنامه‌های اندروید.","راهنمای نصب رسمی را دنبال کنید.","https://developer.android.com/studio"],
-["Blender","بلندر","blender.org","طراحی","Blender Foundation","1994","طراحی سه‌بعدی و ساخت انیمیشن.","نسخه رسمی ویندوز را نصب کنید.","https://www.blender.org/download/"],
-["GIMP","گیمپ","gimp.org","طراحی","The GIMP Team","1996","ویرایش عکس و طراحی گرافیکی.","نسخه رسمی را دریافت کنید.","https://www.gimp.org/downloads/"],
-["Krita","کریتا","krita.org","طراحی","Krita Foundation","2005","نقاشی دیجیتال و طراحی هنری.","نسخه رسمی ویندوز را نصب کنید.","https://krita.org/en/download/"],
-["Inkscape","اینکسکیپ","inkscape.org","طراحی","Inkscape Project","2003","طراحی وکتور و گرافیک.","نسخه مناسب را دریافت کنید.","https://inkscape.org/release/"],
-["Audacity","آداسیتی","audacityteam.org","طراحی","Audacity Team","2000","ضبط و ویرایش فایل صوتی.","از سایت رسمی نصب کنید.","https://www.audacityteam.org/download/"],
-["OBS Studio","او بی اس","obsproject.com","طراحی","OBS Project","2012","ضبط صفحه و پخش زنده.","نسخه رسمی ویندوز را نصب کنید.","https://obsproject.com/download"],
-["ShareX","شیر ایکس","getsharex.com","سیستم","ShareX Team","2007","عکس‌برداری و ضبط صفحه کامپیوتر.","از سایت رسمی دریافت کنید.","https://getsharex.com/"],
-["PowerToys","پاور تویز","learn.microsoft.com","سیستم","Microsoft","2019","مجموعه ابزارهای کاربردی ویندوز.","از صفحه رسمی مایکروسافت دریافت کنید.","https://learn.microsoft.com/windows/powertoys/"],
-["HWMonitor","اچ دبلیو مانیتور","cpuid.com","سیستم","CPUID","2010","نمایش اطلاعات حسگرها و دمای سخت‌افزار.","نسخه رسمی را دریافت کنید.","https://www.cpuid.com/softwares/hwmonitor.html"],
-["CPU-Z","سی پی یو زد","cpuid.com","سیستم","CPUID","2001","نمایش اطلاعات پردازنده و سخت‌افزار.","از سایت رسمی دریافت کنید.","https://www.cpuid.com/softwares/cpu-z.html"],
-["CrystalDiskInfo","کریستال دیسک","crystalmark.info","سیستم","Crystal Dew World","2008","نمایش اطلاعات سلامت و وضعیت دیسک.","نسخه رسمی را دریافت کنید.","https://crystalmark.info/en/software/crystaldiskinfo/"],
-["Oracle VirtualBox","ویرچوال باکس","virtualbox.org","سیستم","Oracle","2007","اجرای سیستم‌عامل در ماشین مجازی.","نسخه رسمی را نصب کنید.","https://www.virtualbox.org/wiki/Downloads"],
-["Free Download Manager","اف دی ام","freedownloadmanager.org","مدیریت دانلود","Softdeluxe","2004","مدیریت دانلود و ادامه دریافت فایل.","نسخه رسمی را دریافت کنید.","https://www.freedownloadmanager.org/"],
-["Internet Download Manager","آی دی ام","internetdownloadmanager.com","مدیریت دانلود","Tonec Inc.","2001","مدیریت دانلود با نسخه آزمایشی و پولی.","نسخه رسمی و شرایط خرید را بررسی کنید.","https://www.internetdownloadmanager.com/"],
-["AnyDesk","انی دسک","anydesk.com","ارتباطات","AnyDesk Software","2014","دسترسی و پشتیبانی از راه دور.","فقط از سایت رسمی دریافت کنید و دسترسی را به افراد مورد اعتماد بدهید.","https://anydesk.com/en/downloads"],
-["Telegram Desktop","تلگرام دسکتاپ","telegram.org","ارتباطات","Telegram","2013","نسخه کامپیوتری پیام‌رسان تلگرام.","نسخه رسمی دسکتاپ را دریافت کنید.","https://desktop.telegram.org/"],
-["Zoom","زوم","zoom.us","ارتباطات","Zoom","2011","جلسات و تماس تصویری آنلاین.","از صفحه رسمی دریافت کنید.","https://zoom.us/download"],
-["Discord","دیسکورد","discord.com","ارتباطات","Discord Inc.","2015","ارتباط و گفتگو در گروه‌ها و انجمن‌ها.","نسخه دسکتاپ را دریافت کنید.","https://discord.com/download"],
-["LibreOffice","لیبر آفیس","libreoffice.org","اداری","The Document Foundation","2011","مجموعه اداری رایگان.","نسخه ویندوز را نصب کنید.","https://www.libreoffice.org/download/"],
-["Adobe Acrobat Reader","ادوبی ریدر","adobe.com","اداری","Adobe","1993","خواندن و مدیریت فایل‌های PDF.","از سایت رسمی دریافت کنید.","https://get.adobe.com/reader/"],
-["Microsoft 365","مایکروسافت آفیس","microsoft.com","اداری","Microsoft","1990","ابزارهای Word و Excel و PowerPoint.","با مجوز معتبر از سایت مایکروسافت نصب کنید.","https://www.microsoft.com/microsoft-365"],
-["Anki","آنکی","apps.ankiweb.net","آموزشی","Ankitects","2006","فلش‌کارت برای یادگیری و مرور درس‌ها.","نسخه رسمی را دریافت کنید.","https://apps.ankiweb.net/"],
-["Bitwarden","بیت واردن","bitwarden.com","امنیت","Bitwarden Inc.","2016","مدیریت رمزعبور با ابزارهای امنیتی.","از سایت رسمی دریافت کنید و رمز اصلی را محرمانه نگه دارید.","https://bitwarden.com/download/"],
-["Spotify","اسپاتیفای","spotify.com","رسانه","Spotify","2008","سرویس موسیقی و پادکست.","نسخه رسمی را دریافت کنید.","https://www.spotify.com/download/"]
-];
-
-const android=[
-["WhatsApp","واتساپ","whatsapp.com","پیام‌رسان","Meta","2009","پیام‌رسان و تماس اینترنتی.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.whatsapp"],
-["Telegram","تلگرام","telegram.org","پیام‌رسان","Telegram","2013","پیام‌رسان با گروه‌ها و کانال‌ها.","از فروشگاه رسمی نصب کنید.","https://play.google.com/store/apps/details?id=org.telegram.messenger"],
-["Google Maps","گوگل مپس","google.com","نقشه","Google","2005","نقشه و مسیریابی.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.google.android.apps.maps"],
-["Google Drive","گوگل درایو","google.com","ابری","Google","2012","ذخیره‌سازی فایل در فضای ابری.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.google.android.apps.docs"],
-["Google Photos","گوگل فوتوز","google.com","عکس","Google","2015","مدیریت و پشتیبان‌گیری عکس‌ها.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.google.android.apps.photos"],
-["VLC Android","وی ال سی","videolan.org","رسانه","VideoLAN","2014","پخش صوت و تصویر در گوشی.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=org.videolan.vlc"],
-["Microsoft OneNote","وان نوت","microsoft.com","آموزشی","Microsoft","2003","یادداشت‌برداری و سازماندهی مطالب.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.microsoft.office.onenote"],
-["Microsoft Word","ورد موبایل","microsoft.com","اداری","Microsoft","2010","نوشتن و مشاهده اسناد.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.microsoft.office.word"],
-["Google Chrome","کروم موبایل","google.com","مرورگر","Google","2012","مرورگر اینترنت اندروید.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.android.chrome"],
-["Firefox Android","فایرفاکس موبایل","mozilla.org","مرورگر","Mozilla","2011","مرورگر موبایل موزیلا.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=org.mozilla.firefox"],
-["Canva","کانوا","canva.com","طراحی","Canva","2013","طراحی پوستر و تصویر.","از Google Play نصب کنید.","https://play.google.com/store/apps/details?id=com.canva.editor"],
-["CapCut","کپ کات","capcut.com","رسانه","ByteDance","2020","ویرایش ویدیو و ساخت کلیپ.","از فروشگاه رسمی منطقه خود دریافت کنید.","https://www.capcut.com/"]
-];
-
-const games=[
-["Minecraft","ماینکرفت","minecraft.net","کامپیوتر","Mojang Studios","2011","بازی ساخت‌وساز و ماجراجویی.","نسخه رسمی را از فروشگاه Minecraft دریافت کنید.","https://www.minecraft.net/"],
-["Roblox","روبلاکس","roblox.com","کامپیوتر","Roblox Corporation","2006","پلتفرم تجربه بازی‌های ساخته‌شده توسط کاربران.","از وب‌سایت رسمی دریافت کنید.","https://www.roblox.com/download"],
-["Stardew Valley","استاردو ولی","stardewvalley.net","کامپیوتر","ConcernedApe","2016","بازی کشاورزی و زندگی روستایی.","از فروشگاه رسمی دریافت کنید.","https://www.stardewvalley.net/"],
-["Fall Guys","فال گایز","fallguys.com","کامپیوتر","Mediatonic","2020","مسابقه سرگرم‌کننده با مسیرهای مانع.","از فروشگاه رسمی دریافت کنید.","https://www.fallguys.com/"],
-["Rocket League","راکت لیگ","rocketleague.com","کامپیوتر","Psyonix","2015","ترکیب فوتبال و ماشین‌های مسابقه‌ای.","از فروشگاه رسمی دریافت کنید.","https://www.rocketleague.com/"],
-["Forza Horizon 5","فورزا هورایزن","forza.net","کامپیوتر","Playground Games","2021","بازی مسابقه‌ای ماشین‌ها.","از فروشگاه رسمی دریافت کنید.","https://forza.net/"],
-["Euro Truck Simulator 2","یورو تراک","eurotrucksimulator2.com","کامپیوتر","SCS Software","2012","شبیه‌ساز رانندگی کامیون.","از فروشگاه رسمی دریافت کنید.","https://eurotrucksimulator2.com/"],
-["The Sims 4","سیمز چهار","ea.com","کامپیوتر","Maxis","2014","شبیه‌ساز زندگی و ساخت خانه.","از فروشگاه رسمی EA دریافت کنید.","https://www.ea.com/games/the-sims/the-sims-4"],
-["Among Us","امانگ آس","innersloth.com","کامپیوتر","Innersloth","2018","بازی گروهی و معمایی.","از سایت رسمی دریافت کنید.","https://www.innersloth.com/games/among-us/"],
-["eFootball","ای فوتبال","konami.com","کامپیوتر","Konami","2021","بازی فوتبال دیجیتال.","از صفحه رسمی دریافت کنید.","https://www.konami.com/efootball/"],
-["EA SPORTS FC","اف سی فوتبال","ea.com","کامپیوتر","EA Sports","2023","بازی فوتبال با تیم‌ها و رقابت‌ها.","از فروشگاه رسمی EA دریافت کنید.","https://www.ea.com/games/ea-sports-fc"],
-["Chess.com","شطرنج","chess.com","کامپیوتر","Chess.com","2007","بازی و آموزش شطرنج.","از وب‌سایت رسمی استفاده کنید.","https://www.chess.com/"],
-["Subway Surfers","سابوی سرفرز","sybogames.com","موبایل","SYBO","2012","بازی دویدن و جمع‌آوری امتیاز.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf"],
-["Clash of Clans","کلش آف کلنز","supercell.com","موبایل","Supercell","2012","بازی استراتژیک ساخت دهکده.","از فروشگاه رسمی دریافت کنید.","https://play.google.com/store/apps/details?id=com.supercell.clashofclans"],
-["Clash Royale","کلش رویال","supercell.com","موبایل","Supercell","2016","بازی استراتژیک و کارتی.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.supercell.clashroyale"],
-["Brawl Stars","براول استارز","supercell.com","موبایل","Supercell","2018","بازی گروهی و رقابتی.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.supercell.brawlstars"],
-["Candy Crush Saga","کندی کراش","king.com","موبایل","King","2012","بازی فکری جورکردن شکل‌ها.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.king.candycrushsaga"],
-["8 Ball Pool","هشت بال پول","miniclip.com","موبایل","Miniclip","2010","بازی بیلیارد آنلاین.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.miniclip.eightballpool"],
-["Hill Climb Racing","هیل کلایمب","fingersoft.com","موبایل","Fingersoft","2012","بازی رانندگی و عبور از مسیرهای دشوار.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.fingersoft.hillclimb"],
-["Asphalt Legends","آسفالت","asphaltlegends.com","موبایل","Gameloft","2018","بازی مسابقه‌ای ماشین‌ها.","از صفحه رسمی دریافت کنید.","https://asphaltlegends.com/"],
-["Pokémon GO","پوکمون گو","pokemongolive.com","موبایل","Niantic","2016","بازی ماجراجویی با واقعیت افزوده.","از صفحه رسمی دریافت کنید.","https://pokemongolive.com/"],
-["Toca Boca World","توکا بوکا","tocaboca.com","موبایل","Toca Boca","2018","بازی خلاقانه و داستان‌سازی.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.tocaboca.tocalifeworld"],
-["Stumble Guys","استامبل گایز","stumbleguys.com","موبایل","Scopely","2020","مسابقه گروهی در مسیرهای مانع.","از سایت رسمی دریافت کنید.","https://www.stumbleguys.com/"],
-["Geometry Dash Lite","جمیتری دش","robtopgames.com","موبایل","RobTop Games","2013","بازی ریتم و عبور از موانع.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.robtopx.geometryjump"],
-["Temple Run 2","تمپل ران","imangistudios.com","موبایل","Imangi Studios","2013","بازی دویدن و ماجراجویی.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.imangi.templerun2"],
-["Plants vs Zombies","پلنتس ورسس زامبی","ea.com","کامپیوتر","PopCap Games","2009","بازی استراتژیک دفاع از باغ.","از فروشگاه رسمی دریافت کنید.","https://www.ea.com/games/plants-vs-zombies"],
-["Angry Birds 2","انگری بردز","rovio.com","موبایل","Rovio","2015","بازی فکری و سرگرمی.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.rovio.baba"],
-["Township","تاون‌شیپ","playrix.com","موبایل","Playrix","2013","بازی ساخت شهر و مدیریت مزرعه.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.playrix.township"],
-["Royal Match","رویال مچ","dreamgames.com","موبایل","Dream Games","2021","بازی فکری جورکردن شکل‌ها.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.dreamgames.royalmatch"],
-["Ludo King","لودو کینگ","ludoking.com","موبایل","Gametion","2016","بازی رومیزی لودو.","از Google Play دریافت کنید.","https://play.google.com/store/apps/details?id=com.ludo.king"]
-];
-
-function imageURL(item){
-return "https://www.google.com/s2/favicons?domain="+
-encodeURIComponent(item[2])+"&sz=128";
+const APPS=[["WhatsApp", "واتساپ پیام‌رسان", "پیام‌رسان", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Meta", "https://www.whatsapp.com/download", "whatsapp.com", "دانلود از وب‌سایت رسمی؛ سپس مراحل نصب را دنبال کنید."], ["Telegram", "تلگرام", "پیام‌رسان", "Android / Windows", "متغیر؛ حدود 50–150 MB", "Telegram FZ-LLC", "https://telegram.org/", "telegram.org", "نسخه دستگاه خود را از سایت رسمی انتخاب و نصب کنید."], ["Instagram", "اینستاگرام", "شبکه اجتماعی", "Android / Web", "متغیر؛ حدود 80–200 MB", "Meta", "https://www.instagram.com/", "instagram.com", "برای موبایل از فروشگاه رسمی دستگاه نصب کنید."], ["Facebook", "فیسبوک", "شبکه اجتماعی", "Android / Web", "متغیر؛ حدود 100–250 MB", "Meta", "https://www.facebook.com/", "facebook.com", "از فروشگاه رسمی دستگاه نصب کنید یا نسخه وب را باز کنید."], ["Messenger", "مسنجر", "پیام‌رسان", "Android / Windows", "متغیر؛ حدود 70–200 MB", "Meta", "https://www.messenger.com/", "messenger.com", "نسخه رسمی را دریافت و نصب کنید."], ["Discord", "دیسکورد", "ارتباطی", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Discord Inc.", "https://discord.com/download", "discord.com", "نسخه مناسب سیستم‌عامل را دانلود و نصب کنید."], ["Snapchat", "اسنپ‌چت", "شبکه اجتماعی", "Android / iOS", "متغیر؛ حدود 100–250 MB", "Snap Inc.", "https://www.snapchat.com/", "snapchat.com", "از فروشگاه رسمی موبایل نصب کنید."], ["TikTok", "تیک‌تاک", "شبکه اجتماعی", "Android / Web", "متغیر؛ حدود 100–300 MB", "TikTok", "https://www.tiktok.com/", "tiktok.com", "از فروشگاه رسمی یا نسخه وب استفاده کنید."], ["X", "ایکس توییتر", "شبکه اجتماعی", "Android / Web", "متغیر؛ حدود 80–200 MB", "X Corp.", "https://x.com/", "x.com", "نسخه رسمی را از فروشگاه دستگاه نصب کنید."], ["Pinterest", "پینترست", "شبکه اجتماعی", "Android / Web", "متغیر؛ حدود 70–180 MB", "Pinterest", "https://www.pinterest.com/", "pinterest.com", "از فروشگاه رسمی نصب کنید یا نسخه وب را باز کنید."], ["Google Chrome", "گوگل کروم مرورگر", "مرورگر", "Android / Windows", "متغیر؛ حدود 100–400 MB", "Google", "https://www.google.com/chrome/", "google.com", "نسخه سیستم‌عامل خود را از سایت رسمی بگیرید."], ["Mozilla Firefox", "فایرفاکس مرورگر", "مرورگر", "Android / Windows", "متغیر؛ حدود 80–200 MB", "Mozilla", "https://www.mozilla.org/firefox/", "mozilla.org", "نسخه مناسب دستگاه را نصب کنید."], ["Microsoft Edge", "مایکروسافت اج", "مرورگر", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Microsoft", "https://www.microsoft.com/edge", "microsoft.com", "از صفحه رسمی Microsoft دانلود کنید."], ["Opera", "اوپرا مرورگر", "مرورگر", "Android / Windows", "متغیر؛ حدود 80–200 MB", "Opera", "https://www.opera.com/", "opera.com", "نسخه مناسب دستگاه را انتخاب کنید."], ["Brave Browser", "بریو مرورگر", "مرورگر", "Android / Windows", "متغیر؛ حدود 100–250 MB", "Brave Software", "https://brave.com/download/", "brave.com", "از صفحه رسمی نسخه دستگاه را بگیرید."], ["VLC Media Player", "وی ال سی پلیر", "چندرسانه‌ای", "Android / Windows", "حدود 40–150 MB", "VideoLAN", "https://www.videolan.org/vlc/", "videolan.org", "نصب‌کننده رسمی را دریافت و اجرا کنید."], ["Spotify", "اسپاتیفای موسیقی", "چندرسانه‌ای", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Spotify", "https://www.spotify.com/download/", "spotify.com", "نسخه رسمی را نصب کنید؛ دسترسی به سرویس ممکن است منطقه‌ای باشد."], ["YouTube", "یوتیوب", "چندرسانه‌ای", "Android / Web", "متغیر؛ حدود 100–250 MB", "Google", "https://www.youtube.com/", "youtube.com", "از فروشگاه رسمی نصب کنید یا وب‌سایت را باز کنید."], ["Netflix", "نتفلیکس", "چندرسانه‌ای", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Netflix", "https://www.netflix.com/", "netflix.com", "از فروشگاه رسمی یا وب‌سایت استفاده کنید."], ["MX Player", "ام ایکس پلیر", "چندرسانه‌ای", "Android", "متغیر؛ حدود 50–150 MB", "Amazon", "https://www.mxplayer.in/", "mxplayer.in", "از فروشگاه رسمی دستگاه نصب کنید."], ["Microsoft Word", "مایکروسافت ورد", "اداری", "Android / Windows", "متغیر؛ حدود 200 MB به بالا", "Microsoft", "https://www.microsoft.com/microsoft-365/word", "microsoft.com", "نسخه رسمی را نصب و با حساب خود فعال کنید."], ["Microsoft Excel", "مایکروسافت اکسل", "اداری", "Android / Windows", "متغیر؛ حدود 200 MB به بالا", "Microsoft", "https://www.microsoft.com/microsoft-365/excel", "microsoft.com", "از صفحه رسمی Microsoft دریافت کنید."], ["Microsoft PowerPoint", "پاورپوینت", "اداری", "Android / Windows", "متغیر؛ حدود 200 MB به بالا", "Microsoft", "https://www.microsoft.com/microsoft-365/powerpoint", "microsoft.com", "نسخه رسمی را نصب کنید."], ["Microsoft OneNote", "وان نوت", "اداری", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Microsoft", "https://www.onenote.com/", "onenote.com", "از سایت رسمی دریافت کنید."], ["Adobe Acrobat Reader", "ادوبی اکروبات پی دی اف", "اداری", "Android / Windows", "متغیر؛ حدود 100–500 MB", "Adobe", "https://www.adobe.com/acrobat/pdf-reader.html", "adobe.com", "نسخه رایگان Reader را نصب کنید."], ["Adobe Photoshop", "فتوشاپ", "طراحی", "Windows", "چند GB؛ وابسته به نسخه", "Adobe", "https://www.adobe.com/products/photoshop.html", "adobe.com", "از Creative Cloud رسمی نصب می‌شود؛ اشتراک ممکن است لازم باشد."], ["Canva", "کانوا طراحی", "طراحی", "Android / Web / Windows", "متغیر؛ حدود 100–300 MB", "Canva", "https://www.canva.com/", "canva.com", "از فروشگاه رسمی یا وب‌سایت استفاده کنید."], ["CapCut", "کپ کات ویرایش ویدیو", "طراحی", "Android / Windows", "متغیر؛ حدود 200 MB تا 1 GB", "ByteDance", "https://www.capcut.com/", "capcut.com", "نسخه مناسب دستگاه را از سایت رسمی بگیرید."], ["Adobe Illustrator", "ادوبی ایلوستریتور", "طراحی", "Windows", "چند GB؛ وابسته به نسخه", "Adobe", "https://www.adobe.com/products/illustrator.html", "adobe.com", "از Creative Cloud رسمی نصب می‌شود."], ["GIMP", "گیمپ ویرایش عکس", "طراحی", "Windows", "حدود 300 MB–1 GB", "GIMP Team", "https://www.gimp.org/downloads/", "gimp.org", "نصب‌کننده رسمی را دریافت کنید."], ["OBS Studio", "او بی اس ضبط صفحه", "ابزار", "Windows", "حدود 100–300 MB", "OBS Project", "https://obsproject.com/", "obsproject.com", "نسخه مناسب سیستم‌عامل را نصب کنید."], ["Visual Studio Code", "ویژوال استودیو کد", "برنامه‌نویسی", "Windows", "حدود 100–300 MB", "Microsoft", "https://code.visualstudio.com/", "code.visualstudio.com", "نصب‌کننده رسمی را اجرا کنید."], ["Python", "پایتون", "برنامه‌نویسی", "Windows", "حدود 25–100 MB", "Python Software Foundation", "https://www.python.org/downloads/", "python.org", "نسخه پایدار را نصب و گزینه PATH را طبق راهنما تنظیم کنید."], ["Git", "گیت", "برنامه‌نویسی", "Windows", "حدود 50–100 MB", "Git Project", "https://git-scm.com/downloads", "git-scm.com", "نسخه سیستم‌عامل خود را نصب کنید."], ["Node.js", "نود جی اس", "برنامه‌نویسی", "Windows", "حدود 30–100 MB", "OpenJS Foundation", "https://nodejs.org/", "nodejs.org", "نسخه LTS را دریافت و نصب کنید."], ["Android Studio", "اندروید استودیو", "برنامه‌نویسی", "Windows", "چند GB", "Google", "https://developer.android.com/studio", "developer.android.com", "پیش‌نیازها و فضای دیسک را بررسی و سپس نصب کنید."], ["7-Zip", "سون زیپ فشرده سازی", "ابزار", "Windows", "حدود 2–10 MB", "Igor Pavlov", "https://www.7-zip.org/", "7-zip.org", "نسخه 64-bit یا مناسب سیستم خود را نصب کنید."], ["WinRAR", "وین رار", "ابزار", "Windows / Android", "حدود 3–10 MB در ویندوز", "win.rar GmbH", "https://www.win-rar.com/", "win-rar.com", "نسخه رسمی را دریافت و نصب کنید."], ["Google Drive", "گوگل درایو", "ابزار", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Google", "https://www.google.com/drive/download/", "google.com", "نسخه دسکتاپ یا موبایل را از منبع رسمی بگیرید."], ["Dropbox", "دراپ باکس", "ابزار", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Dropbox", "https://www.dropbox.com/install", "dropbox.com", "نسخه رسمی را نصب و وارد حساب شوید."], ["Microsoft Teams", "مایکروسافت تیمز", "ارتباطی", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Microsoft", "https://www.microsoft.com/microsoft-teams/download-app", "microsoft.com", "نسخه مناسب دستگاه را نصب کنید."], ["Zoom", "زوم جلسه آنلاین", "ارتباطی", "Android / Windows", "متغیر؛ حدود 50–200 MB", "Zoom", "https://zoom.us/download", "zoom.us", "برنامه Zoom Workplace را از سایت رسمی بگیرید."], ["Google Meet", "گوگل میت", "ارتباطی", "Android / Web", "متغیر؛ حدود 50–150 MB", "Google", "https://meet.google.com/", "google.com", "از فروشگاه رسمی یا مرورگر استفاده کنید."], ["Skype", "اسکایپ", "ارتباطی", "Windows / Android", "متغیر؛ حدود 100–250 MB", "Microsoft", "https://www.skype.com/", "skype.com", "وضعیت پشتیبانی و نسخه‌های موجود را در سایت رسمی بررسی کنید."], ["Shazam", "شازم تشخیص آهنگ", "ابزار", "Android / iOS", "متغیر؛ حدود 30–100 MB", "Apple", "https://www.shazam.com/", "shazam.com", "از فروشگاه رسمی دستگاه نصب کنید."], ["Google Maps", "گوگل مپس نقشه", "ابزار", "Android / Web", "متغیر؛ حدود 100–250 MB", "Google", "https://maps.google.com/", "google.com", "از فروشگاه رسمی نصب یا نسخه وب را باز کنید."], ["Google Translate", "گوگل ترنسلیت", "ابزار", "Android / Web", "متغیر؛ حدود 50–150 MB", "Google", "https://translate.google.com/", "google.com", "از فروشگاه رسمی نصب کنید."], ["Duolingo", "دولینگو آموزش زبان", "آموزشی", "Android / Web", "متغیر؛ حدود 50–150 MB", "Duolingo", "https://www.duolingo.com/", "duolingo.com", "از فروشگاه رسمی یا وب‌سایت استفاده کنید."], ["Khan Academy", "خان آکادمی", "آموزشی", "Android / Web", "متغیر؛ حدود 30–100 MB", "Khan Academy", "https://www.khanacademy.org/", "khanacademy.org", "برنامه رایگان را از منبع رسمی بگیرید."], ["Anki", "انکی فلش کارت", "آموزشی", "Windows / Android", "متغیر؛ حدود 20–100 MB", "Anki", "https://apps.ankiweb.net/", "ankiweb.net", "نسخه متناسب دستگاه را انتخاب کنید."], ["Notion", "نوشن یادداشت", "اداری", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Notion Labs", "https://www.notion.com/", "notion.com", "از صفحه رسمی نسخه دستگاه را بگیرید."], ["Evernote", "اورنوت یادداشت", "اداری", "Android / Windows", "متغیر؛ حدود 100–300 MB", "Evernote", "https://evernote.com/", "evernote.com", "نسخه رسمی را نصب کنید."], ["TeamViewer", "تیم ویور", "ابزار", "Android / Windows", "متغیر؛ حدود 50–200 MB", "TeamViewer", "https://www.teamviewer.com/", "teamviewer.com", "فقط با اجازه صاحب دستگاه برای پشتیبانی استفاده کنید."], ["AnyDesk", "انی دسک", "ابزار", "Android / Windows", "متغیر؛ حدود 10–100 MB", "AnyDesk", "https://anydesk.com/", "anydesk.com", "از سایت رسمی دریافت کنید؛ اتصال را فقط با افراد مورد اعتماد انجام دهید."], ["Microsoft Defender", "مایکروسافت دیفندر", "امنیت", "Windows / Android", "همراه ویندوز یا متغیر", "Microsoft", "https://www.microsoft.com/en-us/microsoft-365/microsoft-defender-for-individuals", "microsoft.com", "در ویندوز از Windows Security استفاده کنید."], ["Malwarebytes", "مالوربایتس امنیت", "امنیت", "Windows / Android", "متغیر؛ حدود 50–300 MB", "Malwarebytes", "https://www.malwarebytes.com/", "malwarebytes.com", "نسخه رسمی و متناسب سیستم را نصب کنید."], ["Avast", "آواست آنتی ویروس", "امنیت", "Windows / Android", "متغیر؛ حدود 100–500 MB", "Gen Digital", "https://www.avast.com/", "avast.com", "از سایت رسمی نسخه رایگان یا پولی را انتخاب کنید."], ["CCleaner", "سی کلینر", "ابزار", "Windows / Android", "متغیر؛ حدود 20–100 MB", "Gen Digital", "https://www.ccleaner.com/", "ccleaner.com", "از سایت رسمی دریافت کنید و هنگام نصب پیشنهادهای اضافی را بررسی کنید."], ["LibreOffice", "لیبر آفیس", "اداری", "Windows", "حدود 300 MB–1 GB", "The Document Foundation", "https://www.libreoffice.org/", "libreoffice.org", "نسخه پایدار را نصب کنید."], ["Mozilla Thunderbird", "تاندربرد ایمیل", "ارتباطی", "Windows", "حدود 60–150 MB", "Mozilla", "https://www.thunderbird.net/", "thunderbird.net", "نصب‌کننده رسمی را اجرا کنید."], ["Proton Mail", "پروتون میل", "ارتباطی", "Android / Web", "متغیر؛ حدود 50–150 MB", "Proton", "https://proton.me/mail", "proton.me", "از وب‌سایت یا فروشگاه رسمی استفاده کنید."], ["Signal", "سیگنال پیام‌رسان", "پیام‌رسان", "Android / Windows", "متغیر؛ حدود 50–150 MB", "Signal Foundation", "https://signal.org/download/", "signal.org", "نسخه رسمی را روی دستگاه نصب کنید."], ["Reddit", "ردیت", "شبکه اجتماعی", "Android / Web", "متغیر؛ حدود 80–200 MB", "Reddit", "https://www.reddit.com/", "reddit.com", "از فروشگاه رسمی نصب کنید."], ["LinkedIn", "لینکدین", "شبکه اجتماعی", "Android / Web", "متغیر؛ حدود 80–200 MB", "LinkedIn", "https://www.linkedin.com/", "linkedin.com", "از فروشگاه رسمی یا وب‌سایت استفاده کنید."], ["Twitch", "توییچ", "چندرسانه‌ای", "Android / Web", "متغیر؛ حدود 80–200 MB", "Twitch", "https://www.twitch.tv/", "twitch.tv", "از فروشگاه رسمی نصب کنید."], ["Epic Games Launcher", "اپیک گیمز لانچر", "بازی و ابزار", "Windows", "حدود 100–300 MB به‌علاوه داده‌ها", "Epic Games", "https://store.epicgames.com/download", "epicgames.com", "لانچر رسمی را نصب و بازی‌ها را از فروشگاه بگیرید."], ["Steam", "استیم", "بازی و ابزار", "Windows", "حدود 2–5 GB با داده‌ها", "Valve", "https://store.steampowered.com/about/", "steampowered.com", "کلاینت رسمی Steam را نصب کنید."], ["Battle.net", "بتل نت", "بازی و ابزار", "Windows", "حدود 100–300 MB به‌علاوه داده‌ها", "Blizzard", "https://download.battle.net/", "blizzard.com", "لانچر رسمی را نصب کنید."], ["EA app", "ای ای اپ", "بازی و ابزار", "Windows", "حدود 100–300 MB", "Electronic Arts", "https://www.ea.com/ea-app", "ea.com", "نسخه رسمی را نصب کنید."], ["Google Photos", "گوگل فوتوز", "ابزار", "Android / Web", "متغیر؛ حدود 100–250 MB", "Google", "https://photos.google.com/", "google.com", "از فروشگاه رسمی نصب یا نسخه وب را باز کنید."]];
+const GAMES=[["Grand Theft Auto V", "جی تی ای پنج GTA V", "جهان‌باز", "Windows / Console", "حدود 100–120 GB", "Rockstar Games", "https://www.rockstargames.com/gta-v", "rockstargames.com", "از Rockstar Games یا فروشگاه مجاز پلتفرم خرید و نصب کنید."], ["Grand Theft Auto: San Andreas", "جی تی ای سن آندریاس", "جهان‌باز", "Windows / Android", "حدود 4–20 GB بسته به نسخه", "Rockstar Games", "https://www.rockstargames.com/", "rockstargames.com", "نسخه رسمی را از فروشگاه پلتفرم خود تهیه کنید."], ["Grand Theft Auto IV", "جی تی ای چهار GTA IV", "جهان‌باز", "Windows", "حدود 22 GB", "Rockstar Games", "https://www.rockstargames.com/", "rockstargames.com", "از فروشگاه رسمی یا مجاز PC تهیه کنید."], ["Grand Theft Auto: Vice City", "جی تی ای وایس سیتی", "جهان‌باز", "Windows / Android", "حدود 2–10 GB بسته به نسخه", "Rockstar Games", "https://www.rockstargames.com/", "rockstargames.com", "نسخه رسمی پلتفرم را نصب کنید."], ["Grand Theft Auto III", "جی تی ای سه GTA III", "جهان‌باز", "Windows / Android", "حدود 1–5 GB بسته به نسخه", "Rockstar Games", "https://www.rockstargames.com/", "rockstargames.com", "از فروشگاه رسمی پلتفرم دریافت کنید."], ["GTA: Liberty City Stories", "جی تی ای لیبرتی سیتی", "جهان‌باز", "Android / Console", "متغیر؛ حدود 1–5 GB", "Rockstar Games", "https://www.rockstargames.com/", "rockstargames.com", "نسخه رسمی و سازگار دستگاه را بررسی کنید."], ["GTA: Chinatown Wars", "جی تی ای چاینا تاون وارز", "جهان‌باز", "Android / Console", "متغیر؛ حدود 0.5–2 GB", "Rockstar Games", "https://www.rockstargames.com/", "rockstargames.com", "از فروشگاه رسمی دستگاه تهیه کنید."], ["PUBG Mobile", "پابجی موبایل", "بتل رویال آنلاین", "Android / iOS", "حدود 2–10 GB با منابع بازی", "Level Infinite", "https://www.pubgmobile.com/", "pubgmobile.com", "از Google Play، App Store یا سایت رسمی منطقه خود نصب کنید."], ["PUBG: Battlegrounds", "پابجی کامپیوتر", "بتل رویال آنلاین", "Windows", "حدود 40–60 GB", "KRAFTON", "https://pubg.com/", "pubg.com", "از Steam یا فروشگاه رسمی پلتفرم دریافت کنید."], ["Call of Duty: Mobile", "کالاف دیوتی موبایل", "اکشن آنلاین", "Android / iOS", "حدود 3–10 GB با منابع", "Activision", "https://www.callofduty.com/mobile", "callofduty.com", "از فروشگاه رسمی یا سایت بازی وارد شوید."], ["Call of Duty: Warzone", "کالاف دیوتی وارزون", "بتل رویال آنلاین", "Windows / Console", "حدود 80–150 GB؛ متغیر", "Activision", "https://www.callofduty.com/warzone", "callofduty.com", "از Steam یا Battle.net رسمی نصب کنید."], ["Call of Duty: Modern Warfare III", "کالاف دیوتی مدرن وارفر سه", "اکشن", "Windows / Console", "بیش از 100 GB؛ متغیر", "Activision", "https://www.callofduty.com/", "callofduty.com", "از فروشگاه مجاز پلتفرم تهیه کنید."], ["Call of Duty: Black Ops 6", "کالاف دیوتی بلک آپس شش", "اکشن", "Windows / Console", "بیش از 100 GB؛ متغیر", "Activision", "https://www.callofduty.com/", "callofduty.com", "از فروشگاه رسمی پلتفرم تهیه کنید."], ["Minecraft", "ماینکرفت", "بقا و ساخت‌وساز", "Windows / Android", "حدود 0.5–5 GB به‌علاوه دنیاها", "Mojang Studios", "https://www.minecraft.net/", "minecraft.net", "نسخه رسمی را از سایت یا فروشگاه دستگاه تهیه کنید."], ["Free Fire", "فری فایر", "بتل رویال آنلاین", "Android / iOS", "حدود 1–3 GB با منابع", "Garena", "https://ff.garena.com/", "garena.com", "از فروشگاه رسمی یا سایت منطقه‌ای Garena نصب کنید."], ["Free Fire MAX", "فری فایر مکس", "بتل رویال آنلاین", "Android / iOS", "حدود 2–5 GB", "Garena", "https://ff.garena.com/", "garena.com", "از فروشگاه رسمی دستگاه نصب کنید."], ["Fortnite", "فورتنایت", "بتل رویال آنلاین", "Windows / Console / Android در مناطق پشتیبانی‌شده", "حدود 30–60 GB؛ متغیر", "Epic Games", "https://www.fortnite.com/", "fortnite.com", "از Epic Games یا مسیر رسمی پشتیبانی‌شده برای دستگاه خود نصب کنید."], ["Roblox", "روبلاکس", "آنلاین و چندسبکی", "Windows / Android", "متغیر؛ حدود 100 MB به‌علاوه داده‌ها", "Roblox Corporation", "https://www.roblox.com/", "roblox.com", "از فروشگاه رسمی یا وب‌سایت نصب کنید."], ["Among Us", "امانگ آس", "چندنفره آنلاین", "Windows / Android", "حدود 0.5–1 GB", "Innersloth", "https://www.innersloth.com/games/among-us/", "innersloth.com", "از فروشگاه رسمی دستگاه دریافت کنید."], ["Clash of Clans", "کلش آف کلنز", "استراتژی آنلاین", "Android / iOS", "حدود 300 MB–1 GB", "Supercell", "https://supercell.com/en/games/clashofclans/", "supercell.com", "از فروشگاه رسمی نصب کنید."], ["Clash Royale", "کلش رویال", "استراتژی آنلاین", "Android / iOS", "حدود 300 MB–1 GB", "Supercell", "https://supercell.com/en/games/clashroyale/", "supercell.com", "از فروشگاه رسمی دستگاه نصب کنید."], ["Brawl Stars", "براول استارز", "اکشن آنلاین", "Android / iOS", "حدود 500 MB–2 GB", "Supercell", "https://supercell.com/en/games/brawlstars/", "supercell.com", "از فروشگاه رسمی نصب کنید."], ["Asphalt 9: Legends", "اسفالت ۹", "مسابقه‌ای آنلاین", "Windows / Android / Console", "حدود 3–10 GB", "Gameloft", "https://asphaltlegends.com/", "asphaltlegends.com", "نسخه رسمی پلتفرم خود را نصب کنید."], ["Need for Speed: Most Wanted", "نید فور اسپید ماست وانتد", "مسابقه‌ای", "Windows / Mobile قدیمی", "حدود 2–10 GB بسته به نسخه", "Electronic Arts", "https://www.ea.com/games/need-for-speed", "ea.com", "نسخه موجود و سازگار را از فروشگاه مجاز تهیه کنید."], ["Forza Horizon 5", "فورزا هورایزن پنج", "مسابقه‌ای", "Windows / Xbox", "حدود 100–150 GB", "Xbox Game Studios", "https://forza.net/horizon", "forza.net", "از Microsoft Store یا Steam تهیه کنید."], ["EA SPORTS FC 25", "اف سی ۲۵ فوتبال", "ورزشی", "Windows / Console", "حدود 50–100 GB", "EA Sports", "https://www.ea.com/games/ea-sports-fc", "ea.com", "از فروشگاه رسمی پلتفرم خریداری و نصب کنید."], ["eFootball", "ای فوتبال", "فوتبال", "Windows / Android / Console", "حدود 2–8 GB", "Konami", "https://www.konami.com/efootball/", "konami.com", "از فروشگاه رسمی پلتفرم نصب کنید."], ["Dota 2", "دوتا دو", "استراتژی آنلاین", "Windows", "حدود 30–60 GB", "Valve", "https://www.dota2.com/", "dota2.com", "رایگان از Steam نصب می‌شود."], ["League of Legends", "لیگ آف لجندز", "استراتژی آنلاین", "Windows", "حدود 20–30 GB", "Riot Games", "https://www.leagueoflegends.com/", "leagueoflegends.com", "از Riot Client رسمی نصب کنید."], ["Valorant", "ولورانت", "تیراندازی آنلاین", "Windows", "حدود 30–50 GB", "Riot Games", "https://playvalorant.com/", "playvalorant.com", "از سایت Riot نصب‌کننده رسمی را بگیرید."], ["Counter-Strike 2", "کانتر استرایک دو", "تیراندازی آنلاین", "Windows", "حدود 35–50 GB", "Valve", "https://www.counter-strike.net/cs2", "counter-strike.net", "رایگان از Steam نصب می‌شود."], ["Apex Legends", "اپکس لجندز", "بتل رویال آنلاین", "Windows / Console", "حدود 70–100 GB", "Electronic Arts", "https://www.ea.com/games/apex-legends", "ea.com", "از Steam یا EA app نصب کنید."], ["Genshin Impact", "گنشین ایمپکت", "نقش‌آفرینی آنلاین", "Windows / Android / Console", "حدود 25–100 GB بسته به دستگاه", "HoYoverse", "https://genshin.hoyoverse.com/", "hoyoverse.com", "از لانچر یا فروشگاه رسمی دانلود کنید."], ["Honkai: Star Rail", "هنکای استار ریل", "نقش‌آفرینی", "Windows / Android", "حدود 20–50 GB", "HoYoverse", "https://hsr.hoyoverse.com/", "hoyoverse.com", "از منبع رسمی دستگاه نصب کنید."], ["The Sims 4", "سیمز چهار", "شبیه‌سازی آفلاین", "Windows / Console", "حدود 25–60 GB", "Electronic Arts", "https://www.ea.com/games/the-sims/the-sims-4", "ea.com", "نسخه پایه را از EA app یا Steam دریافت کنید."], ["Terraria", "تراریا", "ماجراجویی", "Windows / Android", "حدود 100 MB–1 GB", "Re-Logic", "https://terraria.org/", "terraria.org", "از فروشگاه رسمی دستگاه تهیه کنید."], ["Stardew Valley", "استاردو ولی", "شبیه‌سازی آفلاین", "Windows / Android", "حدود 500 MB–1 GB", "ConcernedApe", "https://www.stardewvalley.net/", "stardewvalley.net", "از فروشگاه رسمی پلتفرم نصب کنید."], ["Plants vs. Zombies", "پلنتس ورسز زامبیز", "استراتژی آفلاین", "Windows / Android", "حدود 100 MB–1 GB", "PopCap / EA", "https://www.ea.com/", "ea.com", "نسخه موجود را از فروشگاه رسمی تهیه کنید."], ["Subway Surfers", "سابوی سرفرز", "دوندگی آفلاین", "Android / iOS", "حدود 200 MB–1 GB", "SYBO", "https://sybogames.com/", "sybogames.com", "از فروشگاه رسمی نصب کنید."], ["Temple Run 2", "تمپل ران دو", "دوندگی آفلاین", "Android / iOS", "حدود 100–500 MB", "Imangi Studios", "https://www.imangistudios.com/", "imangistudios.com", "از فروشگاه رسمی دستگاه نصب کنید."], ["Hill Climb Racing", "هیل کلایمب ریسینگ", "مسابقه‌ای آفلاین", "Android / Windows", "حدود 100–500 MB", "Fingersoft", "https://www.fingersoft.com/", "fingersoft.com", "از فروشگاه رسمی دستگاه نصب کنید."], ["Angry Birds 2", "انگری بردز دو", "معمایی", "Android / iOS", "حدود 200 MB–1 GB", "Rovio", "https://www.rovio.com/", "rovio.com", "از فروشگاه رسمی نصب کنید."], ["Asphalt 8: Airborne", "اسفالت هشت", "مسابقه‌ای", "Windows / Android", "حدود 2–8 GB", "Gameloft", "https://www.gameloft.com/", "gameloft.com", "از فروشگاه رسمی پلتفرم نصب کنید."], ["Shadow Fight 2", "شادو فایت دو", "مبارزه‌ای آفلاین", "Android / iOS", "حدود 150–500 MB", "Nekki", "https://nekki.com/", "nekki.com", "از فروشگاه رسمی نصب کنید."], ["Shadow Fight 3", "شادو فایت سه", "مبارزه‌ای", "Android / iOS", "حدود 2–5 GB", "Nekki", "https://nekki.com/", "nekki.com", "از فروشگاه رسمی نصب کنید."], ["Real Racing 3", "ریل ریسینگ سه", "مسابقه‌ای", "Android / iOS", "حدود 3–8 GB", "Electronic Arts", "https://www.ea.com/", "ea.com", "از فروشگاه رسمی نصب کنید."], ["World of Tanks", "ورد آف تنکس", "اکشن آنلاین", "Windows", "حدود 50–100 GB", "Wargaming", "https://worldoftanks.com/", "worldoftanks.com", "از سایت رسمی لانچر بازی را بگیرید."], ["World of Warcraft", "ورد آف وارکرفت", "نقش‌آفرینی آنلاین", "Windows", "حدود 80–120 GB", "Blizzard", "https://worldofwarcraft.blizzard.com/", "blizzard.com", "از Battle.net رسمی نصب کنید."], ["Overwatch 2", "اورواچ دو", "تیمی آنلاین", "Windows / Console", "حدود 50–80 GB", "Blizzard", "https://overwatch.blizzard.com/", "blizzard.com", "از Battle.net یا فروشگاه رسمی نصب کنید."], ["Rocket League", "راکت لیگ", "ورزشی آنلاین", "Windows / Console", "حدود 20–30 GB", "Psyonix", "https://www.rocketleague.com/", "rocketleague.com", "از Epic Games Store یا فروشگاه رسمی نصب کنید."], ["Fall Guys", "فال گایز", "چندنفره آنلاین", "Windows / Console", "حدود 3–10 GB", "Mediatonic", "https://www.fallguys.com/", "fallguys.com", "از فروشگاه رسمی پلتفرم نصب کنید."], ["Dead Cells", "دد سلز", "اکشن آفلاین", "Windows / Android", "حدود 500 MB–2 GB", "Motion Twin", "https://dead-cells.com/", "dead-cells.com", "از فروشگاه رسمی تهیه کنید."], ["Hollow Knight", "هالو نایت", "ماجراجویی آفلاین", "Windows / Console", "حدود 8–10 GB", "Team Cherry", "https://www.hollowknight.com/", "hollowknight.com", "از Steam یا فروشگاه رسمی نصب کنید."], ["Cuphead", "کاپ هد", "اکشن آفلاین", "Windows / Console", "حدود 4–8 GB", "Studio MDHR", "https://www.cupheadgame.com/", "cupheadgame.com", "از فروشگاه رسمی پلتفرم تهیه کنید."], ["Euro Truck Simulator 2", "یورو تراک سیمولیتر دو", "شبیه‌سازی آفلاین", "Windows", "حدود 20–30 GB", "SCS Software", "https://eurotrucksimulator2.com/", "eurotrucksimulator2.com", "از Steam یا فروشگاه رسمی تهیه کنید."], ["Red Dead Redemption 2", "رد دد ردمپشن دو", "جهان‌باز", "Windows / Console", "حدود 120–150 GB", "Rockstar Games", "https://www.rockstargames.com/reddeadredemption2", "rockstargames.com", "از Rockstar یا فروشگاه مجاز پلتفرم تهیه کنید."], ["The Witcher 3", "ویچر سه", "نقش‌آفرینی آفلاین", "Windows / Console", "حدود 50–100 GB", "CD PROJEKT RED", "https://www.thewitcher.com/", "thewitcher.com", "از Steam، GOG یا فروشگاه رسمی تهیه کنید."], ["Cyberpunk 2077", "سایبرپانک ۲۰۷۷", "جهان‌باز", "Windows / Console", "حدود 70–100 GB", "CD PROJEKT RED", "https://www.cyberpunk.net/", "cyberpunk.net", "از فروشگاه رسمی پلتفرم تهیه کنید."], ["God of War", "گاد آف وار", "اکشن ماجراجویی", "Windows / PlayStation", "حدود 70–100 GB", "Santa Monica Studio", "https://www.playstation.com/god-of-war/", "playstation.com", "از Steam یا PlayStation Store تهیه کنید."], ["Elden Ring", "الدن رینگ", "نقش‌آفرینی", "Windows / Console", "حدود 60 GB", "FromSoftware", "https://www.bandainamcoent.com/games/elden-ring", "bandainamcoent.com", "از فروشگاه رسمی پلتفرم تهیه کنید."]];
+const all=[...APPS.map(x=>({...x,type:'app'})),...GAMES.map(x=>({...x,type:'game'}))];
+const $=s=>document.querySelector(s);
+const norm=s=>(s||'').toLocaleLowerCase('fa').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[‌\s\-_\.]/g,'');
+let appCat='همه',gameCat='همه',currentQuery='';
+function iconUrl(domain){return 'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128'}
+function iconMarkup(item){return `<div class="appicon"><img loading="lazy" referrerpolicy="no-referrer" src="${iconUrl(item[7])}" alt="لوگوی ${item[0]}" onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=\\'fallback\\'>${item[0].slice(0,1)}</span>')"></div>`}
+function card(item,type){return `<article class="card" tabindex="0" role="button" onclick="openDetail('${type}',${(type==='app'?APPS:GAMES).indexOf(item)})" onkeydown="if(event.key==='Enter')openDetail('${type}',${(type==='app'?APPS:GAMES).indexOf(item)})">${iconMarkup(item)}<h3>${item[0]}</h3><div class="meta"><span>${item[2]}</span><span>${item[3]}</span></div><div class="size">حجم: ${item[4]}</div></article>`}
+function renderGrid(type){
+ let data=type==='app'?APPS:GAMES,cat=type==='app'?appCat:gameCat,platform=$('#'+type+'Platform').value,sort=$('#'+type+'Sort').value;
+ let q=norm(currentQuery);
+ let filtered=data.filter(x=>(cat==='همه'||x[2]===cat)&&(!platform||x[3].toLowerCase().includes(platform.toLowerCase()))&&(!q||norm([x[0],x[1],x[2],x[3],x[5]].join(' ')).includes(q)));
+ if(sort==='az')filtered.sort((a,b)=>a[0].localeCompare(b[0]));
+ $('#'+type+'Grid').innerHTML=filtered.length?filtered.map(x=>card(x,type)).join(''):`<div class="empty">موردی پیدا نشد. نام را فارسی یا انگلیسی امتحان کن.</div>`;
+ $('#'+(type==='app'?'appCount':'gameCount')).textContent=filtered.length+' مورد';
 }
-
-function makeCard(item,type){
-const card=document.createElement("article");
-card.className="card";
-card.tabIndex=0;
-card.setAttribute("role","button");
-card.setAttribute("aria-label","مشخصات "+item[0]);
-
-const img=document.createElement("img");
-img.className="app-icon";
-img.src=imageURL(item);
-img.alt="آیکون "+item[0];
-img.loading="lazy";
-
-const h=document.createElement("h3");
-h.textContent=item[0];
-
-const p=document.createElement("p");
-p.textContent=item[6];
-
-const bottom=document.createElement("div");
-bottom.className="card-bottom";
-
-const tag=document.createElement("span");
-tag.className="tag";
-tag.textContent=item[3];
-
-const more=document.createElement("span");
-more.className="more";
-more.textContent="مشاهده مشخصات ←";
-
-bottom.append(tag,more);
-card.append(img,h,p,bottom);
-
-card.onclick=()=>showDetails(item,type);
-card.onkeydown=e=>{
-if(e.key==="Enter"||e.key===" "){
-e.preventDefault();showDetails(item,type);
-}
-};
-return card;
-}
-
-function draw(list,id,type){
-const grid=document.getElementById(id);
-grid.innerHTML="";
-list.forEach(item=>grid.appendChild(makeCard(item,type)));
-}
-
-function showDetails(item,type){
-const content=document.getElementById("detailContent");
-content.innerHTML="";
-
-const head=document.createElement("div");
-head.className="modal-head";
-
-const img=document.createElement("img");
-img.src=imageURL(item);
-img.alt="آیکون "+item[0];
-
-const titleBox=document.createElement("div");
-const title=document.createElement("h2");
-title.textContent=item[0];
-const tag=document.createElement("span");
-tag.className="tag";
-tag.textContent=item[3];
-titleBox.append(title,tag);
-head.append(img,titleBox);
-content.append(head);
-
-function heading(t){
-const h=document.createElement("h3");
-h.textContent=t;
-content.append(h);
-}
-function para(t){
-const p=document.createElement("p");
-p.textContent=t;
-content.append(p);
-}
-
-heading("معرفی");
-para(item[6]);
-heading("مشخصات");
-para("سازنده: "+item[4]);
-para("سال انتشار اولیه: "+item[5]);
-para("دسته‌بندی: "+item[3]);
-heading("روش نصب");
-para(item[7]);
-
-const a=document.createElement("a");
-a.className="download";
-a.href=item[8];
-a.target="_blank";
-a.rel="noopener noreferrer";
-a.textContent="دریافت از منبع رسمی ↗";
-content.append(a);
-
-const note=document.createElement("p");
-note.className="small";
-note.textContent="توجه: بسته به محصول، این لینک ممکن است دانلود مستقیم یا صفحه رسمی دریافت باشد. قیمت، نسخه و حجم ممکن است تغییر کند.";
-content.append(note);
-
-document.getElementById("detailModal").classList.add("show");
-}
-
-function closeModal(){
-document.getElementById("detailModal").classList.remove("show");
-}
-function outsideClose(e){
-if(e.target.id==="detailModal")closeModal();
-}
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape")closeModal();
-});
-
-function searchAll(){
-const q=document.getElementById("searchInput").value.trim().toLowerCase();
-const match=item=>item.join(" ").toLowerCase().includes(q);
-
-const a=software.filter(match);
-const b=android.filter(match);
-const g=games.filter(match);
-
-draw(a,"appGrid","app");
-draw(b,"androidGrid","android");
-draw(g,"gameGrid","game");
-
-document.getElementById("appEmpty").style.display=a.length?"none":"block";
-document.getElementById("androidEmpty").style.display=b.length?"none":"block";
-document.getElementById("gameEmpty").style.display=g.length?"none":"block";
-
-document.getElementById("software").scrollIntoView({behavior:"smooth"});
-}
-
-document.getElementById("searchInput").addEventListener("input",searchAll);
-
-function filterApps(){
-const v=document.getElementById("appFilter").value;
-const list=v==="all"?software:software.filter(x=>x[3]===v);
-draw(list,"appGrid","app");
-document.getElementById("appEmpty").style.display=list.length?"none":"block";
-}
-
-function filterGames(){
-const v=document.getElementById("gameFilter").value;
-const list=v==="all"?games:games.filter(x=>x[3]===v);
-draw(list,"gameGrid","game");
-document.getElementById("gameEmpty").style.display=list.length?"none":"block";
-}
-
-function resetAll(){
-document.getElementById("searchInput").value="";
-document.getElementById("appFilter").value="all";
-document.getElementById("gameFilter").value="all";
-draw(software,"appGrid","app");
-draw(android,"androidGrid","android");
-draw(games,"gameGrid","game");
-document.querySelectorAll(".empty").forEach(x=>x.style.display="none");
-}
-
-document.getElementById("feedbackForm").addEventListener("submit",e=>{
-e.preventDefault();
-
-const name=document.getElementById("visitorName").value.trim();
-const title=document.getElementById("visitorTitle").value.trim();
-const message=document.getElementById("visitorMessage").value.trim();
-
-if(!name||!title||!message)return;
-
-const url=new URL(
-"https://github.com/ahmdymhmdmsdq-cyber/NovaTech/issues/new"
-);
-url.searchParams.set("title",title);
-url.searchParams.set("body",
-"نام فرستنده: "+name+"\n\nپیام:\n"+message);
-
-window.open(url.toString(),"_blank","noopener");
-});
-
-document.getElementById("softwareCount").textContent=software.length+android.length;
-document.getElementById("gameCount").textContent=games.length;
-
-draw(software,"appGrid","app");
-draw(android,"androidGrid","android");
-draw(games,"gameGrid","game");
+function setupTabs(type,cats){let el=$('#'+type+'Tabs');el.innerHTML=['همه',...cats].map(c=>`<button class="tab ${c==='همه'?'active':''}" data-cat="${c}">${c}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(type==='app')appCat=b.dataset.cat;else gameCat=b.dataset.cat;el.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderGrid(type)})}
+function search(){currentQuery=$('#searchInput').value.trim();renderGrid('app');renderGrid('game');if(currentQuery){let first=all.find(x=>norm([x[0],x[1]].join(' ')).includes(norm(currentQuery)));if(first){document.getElementById(first.type==='app'?'apps':'games').scrollIntoView({behavior:'smooth',block:'start'})}else $('#apps').scrollIntoView({behavior:'smooth'})}}
+function quickSearch(q){$('#searchInput').value=q;search()}
+$('#searchBtn').addEventListener('click',search);$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});$('#searchInput').addEventListener('input',()=>{if(!$('#searchInput').value){currentQuery='';renderGrid('app');renderGrid('game')}});
+['appPlatform','appSort'].forEach(id=>$('#'+id).addEventListener('change',()=>renderGrid('app')));
+['gamePlatform','gameSort'].forEach(id=>$('#'+id).addEventListener('change',()=>renderGrid('game')));
+function openDetail(type,index){let x=(type==='app'?APPS:GAMES)[index];if(!x)return;$('#homeContent').classList.add('hide');$('#detailPage').classList.add('show');window.location.hash='item-'+type+'-'+index;
+$('#detailContent').innerHTML=`<div class="detailbox"><div><div class="detailicon"><img src="${iconUrl(x[7])}" alt="آیکون ${x[0]}" onerror="this.style.display='none';this.parentElement.textContent='${x[0].slice(0,1)}'"></div><a class="primary download" href="${x[6]}" target="_blank" rel="noopener">رفتن به منبع دانلود رسمی ↗</a></div><div><div class="eyebrow">${type==='app'?'نرم‌افزار':'بازی'} · ${x[2]}</div><h2>${x[0]}</h2><p>${x[1]} — برای دریافت نسخه امن و سازگار، از منبع رسمی سازنده یا فروشگاه معتبر استفاده کن.</p><div class="specs"><div class="spec"><small>حجم تقریبی</small><b>${x[4]}</b></div><div class="spec"><small>سازنده / ناشر</small><b>${x[5]}</b></div><div class="spec"><small>سیستم‌عامل</small><b>${x[3]}</b></div><div class="spec"><small>دسته‌بندی</small><b>${x[2]}</b></div><div class="spec"><small>منبع</small><b>${new URL(x[6]).hostname}</b></div><div class="spec"><small>نوع دریافت</small><b>لینک رسمی سازنده یا فروشگاه</b></div></div><div class="install"><b>روش نصب</b><p>${x[8]}</p><p class="notice">حجم دقیق ممکن است با نسخه و به‌روزرسانی فرق کند. قبل از نصب، فضای خالی و سازگاری دستگاه را بررسی کن.</p></div></div></div>`;
+window.scrollTo({top:0,behavior:'smooth'})}
+function showHome(){ $('#detailPage').classList.remove('show');$('#homeContent').classList.remove('hide');if(location.hash.startsWith('#item-'))history.replaceState(null,'',location.pathname+'#home')}
+window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#item-'))showHome()});
+setupTabs('app',['پیام‌رسان','شبکه اجتماعی','مرورگر','چندرسانه‌ای','اداری','طراحی','برنامه‌نویسی','ابزار','ارتباطی','آموزشی','امنیت','بازی و ابزار']);
+setupTabs('game',['جهان‌باز','بتل رویال آنلاین','اکشن آنلاین','اکشن','بقا و ساخت‌وساز','آنلاین و چندسبکی','چندنفره آنلاین','استراتژی آنلاین','مسابقه‌ای','فوتبال','موبا آنلاین','نقش‌آفرینی آنلاین','نقش‌آفرینی','شبیه‌سازی آفلاین','معمایی','دوندگی آفلاین','مبارزه‌ای آفلاین','مسابقه‌ای آفلاین','اکشن آفلاین','ماجراجویی آفلاین','تیراندازی آنلاین','تیمی آنلاین','ورزشی آنلاین','واقعیت افزوده']);
+renderGrid('app');renderGrid('game');
 </script>
-</body>
-</html>
+</body></html>
