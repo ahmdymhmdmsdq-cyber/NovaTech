@@ -1,140 +1,838 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NovaTech</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="NovaTech - مرکز نرم‌افزار، بازی و فناوری">
+<title>NovaTech | دنیای فناوری</title>
 
 <style>
+:root{
+--bg:#080d1b;--panel:#111a2d;--panel2:#182541;
+--blue:#398bff;--purple:#9567ff;--text:#f3f6ff;
+--muted:#a2b0c8;--border:#263653;--green:#35d6a0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-margin:0;
-font-family:tahoma;
-background:#0b132b;
-color:white;
+margin:0;background:var(--bg);color:var(--text);
+font-family:Tahoma,Arial,sans-serif;line-height:1.8
 }
-
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 header{
-background:#111827;
-padding:20px;
-text-align:center;
+position:sticky;top:0;z-index:20;
+background:#080d1bee;backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border)
 }
-
-.logo{
-font-size:45px;
-font-weight:bold;
-color:#38bdf8;
+.nav{
+max-width:1250px;margin:auto;padding:12px 20px;
+display:flex;align-items:center;justify-content:space-between;
+gap:15px;flex-wrap:wrap
 }
-
+.logo{font-size:26px;font-weight:bold}
+.logo span{color:#65a4ff}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{font-size:13px;color:var(--muted)}
+nav a:hover{color:white}
+.hero{
+text-align:center;padding:75px 15px 60px;
+background:radial-gradient(ellipse at top,#233c7a 0%,#101a32 43%,var(--bg) 80%)
+}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0}
+.hero h1 span{
+background:linear-gradient(90deg,#5cb2ff,#a47aff);
+-webkit-background-clip:text;color:transparent
+}
+.hero p{color:var(--muted);max-width:650px;margin:10px auto 25px}
 .search{
-text-align:center;
-margin:20px;
+max-width:680px;margin:25px auto;
+display:flex;gap:7px;background:white;padding:7px;border-radius:14px
 }
-
 .search input{
-width:70%;
-padding:15px;
-border-radius:10px;
-border:none;
-font-size:18px;
+flex:1;min-width:0;border:0;outline:0;
+padding:12px;color:#17213a;background:transparent
 }
-
-.menu{
-background:#1e293b;
-padding:15px;
-text-align:center;
-}
-
-.menu a{
-color:white;
-text-decoration:none;
-margin:15px;
-font-size:18px;
-}
-
-.box{
-background:#1e293b;
-margin:20px;
-padding:20px;
-border-radius:15px;
-}
-
 .btn{
-background:#38bdf8;
-color:black;
-padding:10px 20px;
-border-radius:10px;
-text-decoration:none;
-display:inline-block;
-font-weight:bold;
+border:0;border-radius:10px;padding:11px 18px;
+background:linear-gradient(110deg,var(--blue),var(--purple));
+color:white;font-weight:bold
 }
-
-h2{
-color:#38bdf8;
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{background:#263957}
+.stats{
+display:flex;justify-content:center;gap:35px;
+flex-wrap:wrap;color:var(--muted);font-size:12px
 }
-
+.stats strong{display:block;color:white;font-size:21px}
+.container{max-width:1250px;margin:auto;padding:30px 20px}
+.section{margin-bottom:55px;scroll-margin-top:90px}
+.section-head{
+display:flex;justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:12px;margin-bottom:22px
+}
+.section-head h2{margin:0;font-size:24px}
+.section-head p{margin:0;color:var(--muted);font-size:12px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filters select{
+background:var(--panel);color:white;
+border:1px solid var(--border);padding:10px;border-radius:9px
+}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+gap:16px
+}
+.card{
+background:linear-gradient(145deg,var(--panel),#0d1527);
+border:1px solid var(--border);border-radius:17px;
+padding:18px;cursor:pointer;transition:.22s;min-width:0
+}
+.card:hover{
+transform:translateY(-5px);border-color:#5c95ff;
+box-shadow:0 12px 30px #0005
+}
+.app-icon{
+width:57px;height:57px;object-fit:contain;
+background:#fff;border-radius:14px;padding:5px
+}
+.card h3{font-size:16px;margin:12px 0 3px}
+.card p{
+font-size:12px;color:var(--muted);
+min-height:42px;margin:5px 0 13px
+}
+.tag{
+display:inline-block;font-size:10px;
+padding:3px 9px;border-radius:20px;
+color:#9bc3ff;background:#20375d
+}
+.card-bottom{
+display:flex;align-items:center;justify-content:space-between;
+margin-top:12px;gap:5px
+}
+.more{font-size:12px;color:#8ebaff}
+.empty{
+display:none;text-align:center;padding:35px;
+color:var(--muted);border:1px dashed var(--border);border-radius:15px
+}
+.hero-box{
+padding:27px;border-radius:18px;margin:30px 0;
+border:1px solid #3b5689;
+background:linear-gradient(115deg,#172e5a,#30204d)
+}
+.hero-box h2{margin-top:0}
+.hero-box p{color:#c3cce0}
+.quick-links{display:flex;gap:10px;flex-wrap:wrap}
+.quick-links a{
+background:#253d68;padding:9px 14px;border-radius:9px;font-size:12px
+}
+.notice{
+background:#102d2a;border:1px solid #245e52;
+padding:15px;border-radius:12px;color:#c7f8e9;
+font-size:12px;margin:20px 0
+}
+.feedback{
+background:var(--panel);border:1px solid var(--border);
+padding:25px;border-radius:18px
+}
+.feedback p{font-size:12px;color:var(--muted)}
+.feedback input,.feedback textarea{
+width:100%;padding:13px;margin:8px 0;
+background:#0a1223;color:white;
+border:1px solid var(--border);border-radius:10px;outline:none
+}
+.feedback textarea{min-height:115px;resize:vertical}
 footer{
-background:#111827;
-padding:20px;
-text-align:center;
-margin-top:30px;
+border-top:1px solid var(--border);text-align:center;
+padding:35px 15px;color:var(--muted);font-size:12px
+}
+footer a{color:#8ebaff}
+.modal{
+display:none;position:fixed;inset:0;z-index:50;
+background:#000c;backdrop-filter:blur(8px);
+align-items:center;justify-content:center;padding:15px
+}
+.modal.show{display:flex}
+.modal-box{
+position:relative;background:#111b30;
+border:1px solid #3b527d;border-radius:19px;
+padding:25px;width:100%;max-width:580px;
+max-height:88vh;overflow-y:auto
+}
+.close{
+position:absolute;left:15px;top:12px;
+background:#263653;color:white;border:0;
+border-radius:8px;padding:5px 12px
+}
+.modal-head{display:flex;align-items:center;gap:15px;padding-left:65px}
+.modal-head img{
+width:65px;height:65px;object-fit:contain;
+background:white;border-radius:13px;padding:5px
+}
+.modal-box p,.modal-box li{color:#c1cce0;font-size:13px}
+.modal-box h3{font-size:16px}
+.modal-box ul{padding-right:20px}
+.download{
+display:block;text-align:center;margin-top:20px;
+padding:13px;background:linear-gradient(100deg,var(--blue),var(--purple));
+border-radius:10px;font-weight:bold
+}
+.download:hover{filter:brightness(1.12)}
+.small{font-size:11px;color:var(--muted)}
+@media(max-width:650px){
+.nav{justify-content:center}
+nav{justify-content:center;gap:12px}
+.hero{padding-top:45px}
+.container{padding:20px 13px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{padding:12px}
+.card h3{font-size:14px}
+.card p{font-size:11px}
 }
 </style>
-
 </head>
 
 <body>
 
 <header>
-<div class="logo">NovaTech</div>
-<p>مرجع دانلود نرم افزار، بازی و آموزش فناوری</p>
+<div class="nav">
+<a class="logo" href="#home">Nova<span>Tech</span> ✦</a>
+<nav>
+<a href="#home">خانه</a>
+<a href="#software">نرم‌افزارها</a>
+<a href="#android">اندروید</a>
+<a href="#games">بازی‌ها</a>
+<a href="#windows">ویندوز</a>
+<a href="#ai">هوش مصنوعی</a>
+<a href="#contact">تماس با ما</a>
+</nav>
+</div>
 </header>
 
+<section class="hero" id="home">
+<h1>به دنیای <span>NovaTech</span> خوش آمدید</h1>
+<p>مرکز معرفی نرم‌افزارهای کامپیوتری، برنامه‌های موبایل، بازی‌ها و جدیدترین فناوری‌ها</p>
+
 <div class="search">
-<input type="text" placeholder="جستجوی نرم افزار، بازی و آموزش ...">
+<input id="searchInput" type="search"
+placeholder="نام برنامه یا بازی را جستجو کنید..."
+aria-label="جستجوی برنامه و بازی">
+<button class="btn" onclick="searchAll()">جستجو 🔍</button>
 </div>
 
-<div class="menu">
-<a href="#">خانه</a>
-<a href="#">دانلود نرم افزار</a>
-<a href="#">بازی ها</a>
-<a href="#">ویندوز 11</a>
-<a href="#">هوش مصنوعی</a>
-<a href="#">تماس با ما</a>
+<div class="stats">
+<div><strong id="appCount">0</strong>نرم‌افزار</div>
+<div><strong id="gameCount">0</strong>بازی</div>
+<div><strong>24/7</strong>دسترسی به سایت</div>
+</div>
+</section>
+
+<main class="container">
+
+<div class="notice">
+✦ تمام لینک‌های دریافت در این سایت به منابع رسمی یا فروشگاه‌های معتبر متصل‌اند. از دریافت فایل‌های ناشناس خودداری کنید.
 </div>
 
-<div class="box">
-<h2>آخرین نرم افزارها</h2>
-<p>دانلود Google Chrome</p>
-<p>دانلود VLC Player</p>
-<p>دانلود VS Code</p>
-<p>دانلود WinRAR</p>
+<section class="section" id="software">
+<div class="section-head">
+<div>
+<h2>💻 نرم‌افزارهای ضروری کامپیوتر</h2>
+<p>برنامه‌های کاربردی برای ویندوز و لپ‌تاپ</p>
 </div>
+</div>
+<div class="filters">
+<select id="appFilter" onchange="filterApps()">
+<option value="all">تمام دسته‌ها</option>
+<option value="مرورگر">مرورگرها</option>
+<option value="مدیریت دانلود">مدیریت دانلود</option>
+<option value="فشرده‌سازی">فشرده‌سازی</option>
+<option value="سیستم">ابزارهای سیستم</option>
+<option value="اداری">اداری</option>
+<option value="طراحی">طراحی و رسانه</option>
+<option value="برنامه‌نویسی">برنامه‌نویسی</option>
+<option value="ارتباطات">ارتباطات</option>
+</select>
+<button class="btn secondary" onclick="resetSearch()">نمایش همه</button>
+</div>
+<div class="grid" id="appGrid"></div>
+<div class="empty" id="appEmpty">نرم‌افزاری پیدا نشد.</div>
+</section>
 
-<div class="box">
-<h2>بازی ها</h2>
-<p>GTA San Andreas</p>
-<p>Call of Duty</p>
-<p>Minecraft</p>
-<p>PUBG Mobile</p>
+<section class="section" id="android">
+<div class="section-head">
+<div>
+<h2>📱 برنامه‌های اندروید</h2>
+<p>برنامه‌های محبوب برای گوشی‌های هوشمند</p>
 </div>
+</div>
+<div class="grid" id="androidGrid"></div>
+</section>
 
-<div class="box">
-<h2>آموزش ها</h2>
-<p>آموزش نصب ویندوز 11</p>
-<p>آموزش ساخت سایت</p>
-<p>آموزش هوش مصنوعی</p>
-<p>آموزش برنامه نویسی</p>
+<section class="section" id="games">
+<div class="section-head">
+<div>
+<h2>🎮 بازی‌های محبوب</h2>
+<p>بازی‌های کامپیوتر و موبایل</p>
 </div>
+</div>
+<div class="filters">
+<select id="gameFilter" onchange="filterGames()">
+<option value="all">همه بازی‌ها</option>
+<option value="کامپیوتر">بازی کامپیوتر</option>
+<option value="موبایل">بازی موبایل</option>
+</select>
+</div>
+<div class="grid" id="gameGrid"></div>
+<div class="empty" id="gameEmpty">بازی پیدا نشد.</div>
+</section>
 
-<div class="box">
-<h2>پرطرفدارترین دانلود</h2>
-<p>Google Chrome</p>
-<a class="btn" href="https://www.google.com/chrome/">دانلود</a>
+<section class="hero-box section" id="windows">
+<h2>🪟 مرکز ویندوز</h2>
+<p>راهنمای دریافت و نصب سیستم‌عامل ویندوز از منابع رسمی مایکروسافت.</p>
+<div class="quick-links">
+<a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">دریافت Windows 11</a>
+<a href="https://www.microsoft.com/software-download/windows10" target="_blank" rel="noopener">صفحه Windows 10</a>
+<a href="https://support.microsoft.com/windows" target="_blank" rel="noopener">راهنمای ویندوز</a>
 </div>
+</section>
+
+<section class="hero-box section" id="ai">
+<h2>🤖 دنیای هوش مصنوعی</h2>
+<p>با ابزارهای هوشمند برای یادگیری، برنامه‌نویسی و تولید محتوا آشنا شوید.</p>
+<div class="quick-links">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+<a href="https://gemini.google.com/" target="_blank" rel="noopener">Google Gemini</a>
+<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a>
+<a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Perplexity</a>
+<a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="section-head">
+<div>
+<h2>✉️ ارتباط با NovaTech</h2>
+<p>نظرات، پیشنهادها و مشکلات خود را ارسال کنید.</p>
+</div>
+</div>
+<div class="feedback">
+<h3>پیام خود را بنویسید</h3>
+<p>پیام شما در بخش Issues مخزن GitHub ثبت می‌شود تا مدیر سایت آن را بررسی کند.</p>
+<form id="feedbackForm">
+<input id="visitorName" placeholder="نام شما" maxlength="60" required>
+<input id="visitorTitle" placeholder="موضوع پیام" maxlength="100" required>
+<textarea id="visitorMessage" placeholder="نظر یا مشکل خود را بنویسید..." maxlength="3000" required></textarea>
+<button class="btn" type="submit">ارسال پیام ↗</button>
+</form>
+<p>لطفاً رمز عبور، شماره تماس یا اطلاعات شخصی خود را ننویسید.</p>
+<a href="https://github.com/ahmdymhmdmsdq-cyber/NovaTech/issues"
+target="_blank" rel="noopener" class="small">مشاهده پیام‌های ثبت‌شده در GitHub ↗</a>
+</div>
+</section>
+
+</main>
 
 <footer>
-NovaTech © 2026
+<div class="logo">Nova<span>Tech</span> ✦</div>
+<p>فناوری، نرم‌افزار و سرگرمی در یک مکان</p>
+<p>© 2026 NovaTech | تمام حقوق محفوظ است.</p>
+<a href="#home">بازگشت به بالا ↑</a>
 </footer>
+
+<div class="modal" id="detailModal" onclick="outsideClose(event)">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">✕</button>
+<div id="detailContent"></div>
+</div>
+</div>
+
+<script>
+const apps=[
+{
+name:"Google Chrome",fa:"گوگل کروم",domain:"google.com",
+cat:"مرورگر",dev:"Google",year:"2008",
+desc:"مرورگر سریع و محبوب گوگل برای وب‌گردی و جستجو.",
+install:"از صفحه رسمی دریافت کنید، فایل نصب را اجرا کنید و مراحل را ادامه دهید.",
+url:"https://www.google.com/chrome/",
+platform:"Windows"
+},
+{
+name:"Mozilla Firefox",fa:"فایرفاکس موزیلا",domain:"mozilla.org",
+cat:"مرورگر",dev:"Mozilla",year:"2004",
+desc:"مرورگر آزاد با امکانات حریم خصوصی و افزونه‌های متنوع.",
+install:"نسخه ویندوز را دریافت و نصب کنید.",
+url:"https://www.mozilla.org/firefox/new/",platform:"Windows"
+},
+{
+name:"Microsoft Edge",fa:"مایکروسافت اج",domain:"microsoft.com",
+cat:"مرورگر",dev:"Microsoft",year:"2015",
+desc:"مرورگر وب مایکروسافت با امکانات امنیتی و همگام‌سازی.",
+install:"از وب‌سایت مایکروسافت نسخه رسمی را دریافت کنید.",
+url:"https://www.microsoft.com/edge/download",platform:"Windows"
+},
+{
+name:"7-Zip",fa:"هفت زیپ",domain:"7-zip.org",
+cat:"فشرده‌سازی",dev:"Igor Pavlov",year:"1999",
+desc:"ابزار رایگان و متن‌باز برای فشرده‌سازی فایل‌ها.",
+install:"نسخه مناسب ویندوز را انتخاب و نصب کنید.",
+url:"https://www.7-zip.org/",platform:"Windows"
+},
+{
+name:"WinRAR",fa:"وینرر",domain:"win-rar.com",
+cat:"فشرده‌سازی",dev:"win.rar GmbH",year:"1995",
+desc:"مدیریت فایل‌های فشرده RAR و ZIP. دارای مجوز تجاری.",
+install:"نسخه رسمی را دریافت و شرایط مجوز را بررسی کنید.",
+url:"https://www.win-rar.com/",platform:"Windows"
+},
+{
+name:"VLC Media Player",fa:"وی ال سی",domain:"videolan.org",
+cat:"طراحی",dev:"VideoLAN",year:"2001",
+desc:"پخش‌کننده رایگان و متن‌باز صوت و ویدیو.",
+install:"نصب‌کننده مناسب ویندوز را از سایت رسمی بگیرید.",
+url:"https://www.videolan.org/vlc/",platform:"Windows"
+},
+{
+name:"Visual Studio Code",fa:"وی اس کد",domain:"code.visualstudio.com",
+cat:"برنامه‌نویسی",dev:"Microsoft",year:"2015",
+desc:"ویرایشگر قدرتمند برای برنامه‌نویسی و توسعه وب.",
+install:"نسخه ویندوز را دریافت و نصب کنید.",
+url:"https://code.visualstudio.com/",platform:"Windows"
+},
+{
+name:"AnyDesk",fa:"انی دسک",domain:"anydesk.com",
+cat:"سیستم",dev:"AnyDesk Software GmbH",year:"2014",
+desc:"ابزار کنترل و پشتیبانی از راه دور کامپیوتر.",
+install:"فقط از منبع رسمی دریافت کنید و دسترسی را به افراد مورد اعتماد بدهید.",
+url:"https://anydesk.com/en/downloads",platform:"Windows"
+},
+{
+name:"Free Download Manager",fa:"اف دی ام",domain:"freedownloadmanager.org",
+cat:"مدیریت دانلود",dev:"Softdeluxe",year:"2004",
+desc:"مدیریت دانلود با قابلیت توقف و ادامه دریافت فایل.",
+install:"نسخه مناسب سیستم خود را نصب کنید.",
+url:"https://www.freedownloadmanager.org/",platform:"Windows"
+},
+{
+name:"Internet Download Manager",fa:"آی دی ام",domain:"internetdownloadmanager.com",
+cat:"مدیریت دانلود",dev:"Tonec Inc.",year:"2001",
+desc:"مدیریت دانلود با زمان‌بندی و قابلیت ادامه دانلود. دارای نسخه آزمایشی و پولی.",
+install:"از وب‌سایت رسمی دریافت و شرایط آزمایشی و خرید را مطالعه کنید.",
+url:"https://www.internetdownloadmanager.com/",platform:"Windows"
+},
+{
+name:"Oracle VirtualBox",fa:"اوراکل ویرچوال باکس",domain:"virtualbox.org",
+cat:"سیستم",dev:"Oracle",year:"2007",
+desc:"اجرای سیستم‌عامل‌های مجازی در داخل کامپیوتر.",
+install:"VirtualBox را دریافت کنید. برای نصب سیستم‌عامل مهمان به فایل ISO نیاز دارید.",
+url:"https://www.virtualbox.org/wiki/Downloads",platform:"Windows"
+},
+{
+name:"LibreOffice",fa:"لیبر آفیس",domain:"libreoffice.org",
+cat:"اداری",dev:"The Document Foundation",year:"2011",
+desc:"مجموعه اداری رایگان برای نوشتن، جدول و ارائه.",
+install:"نسخه ویندوز را دریافت و نصب کنید.",
+url:"https://www.libreoffice.org/download/download-libreoffice/",platform:"Windows"
+},
+{
+name:"GIMP",fa:"گیمپ",domain:"gimp.org",
+cat:"طراحی",dev:"The GIMP Team",year:"1996",
+desc:"ابزار رایگان ویرایش تصاویر و طراحی گرافیکی.",
+install:"نسخه رسمی ویندوز را دریافت و نصب کنید.",
+url:"https://www.gimp.org/downloads/",platform:"Windows"
+},
+{
+name:"Blender",fa:"بلندر",domain:"blender.org",
+cat:"طراحی",dev:"Blender Foundation",year:"1994",
+desc:"ساخت مدل سه‌بعدی، انیمیشن و جلوه‌های تصویری.",
+install:"نسخه ویندوز را از سایت رسمی دریافت کنید.",
+url:"https://www.blender.org/download/",platform:"Windows"
+},
+{
+name:"Audacity",fa:"آداسیتی",domain:"audacityteam.org",
+cat:"طراحی",dev:"Audacity Team",year:"2000",
+desc:"نرم‌افزار رایگان ضبط و ویرایش صدا.",
+install:"نسخه رسمی را دریافت و نصب کنید.",
+url:"https://www.audacityteam.org/download/",platform:"Windows"
+},
+{
+name:"OBS Studio",fa:"او بی اس",domain:"obsproject.com",
+cat:"طراحی",dev:"OBS Project",year:"2012",
+desc:"ضبط صفحه و پخش زنده ویدیو.",
+install:"نسخه رسمی مناسب ویندوز را نصب کنید.",
+url:"https://obsproject.com/download",platform:"Windows"
+},
+{
+name:"HWMonitor",fa:"اچ دبلیو مانیتور",domain:"cpuid.com",
+cat:"سیستم",dev:"CPUID",year:"2010",
+desc:"نمایش اطلاعات حسگرها و دمای سخت‌افزار کامپیوتر.",
+install:"نسخه رسمی را دریافت و اجرا کنید.",
+url:"https://www.cpuid.com/softwares/hwmonitor.html",platform:"Windows"
+},
+{
+name:"BatteryBar",fa:"باتری بار",domain:"batterybarpro.com",
+cat:"سیستم",dev:"BatteryBar",year:"2008",
+desc:"نمایش وضعیت باتری لپ‌تاپ و اطلاعات شارژ.",
+install:"از وب‌سایت سازنده نسخه مناسب را دریافت کنید.",
+url:"https://batterybarpro.com/",platform:"Windows"
+},
+{
+name:"ShareX",fa:"شیر ایکس",domain:"getsharex.com",
+cat:"سیستم",dev:"ShareX Team",year:"2007",
+desc:"ابزار رایگان عکس‌برداری از صفحه و ضبط فعالیت صفحه.",
+install:"از سایت رسمی دریافت و نصب کنید.",
+url:"https://getsharex.com/",platform:"Windows"
+},
+{
+name:"Notepad++",fa:"نوت پد پلاس پلاس",domain:"notepad-plus-plus.org",
+cat:"برنامه‌نویسی",dev:"Don Ho",year:"2003",
+desc:"ویرایشگر متن و کد برای برنامه‌نویسان.",
+install:"نسخه رسمی ویندوز را دریافت کنید.",
+url:"https://notepad-plus-plus.org/downloads/",platform:"Windows"
+},
+{
+name:"Telegram Desktop",fa:"تلگرام دسکتاپ",domain:"telegram.org",
+cat:"ارتباطات",dev:"Telegram",year:"2013",
+desc:"نسخه کامپیوتری پیام‌رسان تلگرام.",
+install:"نسخه رسمی دسکتاپ را دریافت و نصب کنید.",
+url:"https://desktop.telegram.org/",platform:"Windows"
+},
+{
+name:"Zoom",fa:"زوم",domain:"zoom.us",
+cat:"ارتباطات",dev:"Zoom",year:"2011",
+desc:"ابزار تماس تصویری و جلسات آنلاین.",
+install:"نسخه رسمی را دریافت کنید.",
+url:"https://zoom.us/download",platform:"Windows"
+}
+];
+
+const android=[
+{
+name:"WhatsApp",fa:"واتساپ",domain:"whatsapp.com",
+cat:"پیام‌رسان",dev:"Meta",year:"2009",
+desc:"پیام‌رسان و تماس صوتی و تصویری.",
+install:"از فروشگاه رسمی Google Play نصب کنید.",
+url:"https://play.google.com/store/apps/details?id=com.whatsapp",
+platform:"Android"
+},
+{
+name:"Telegram",fa:"تلگرام",domain:"telegram.org",
+cat:"پیام‌رسان",dev:"Telegram",year:"2013",
+desc:"پیام‌رسان با کانال‌ها و گروه‌ها.",
+install:"از فروشگاه Google Play یا وب‌سایت رسمی دریافت کنید.",
+url:"https://play.google.com/store/apps/details?id=org.telegram.messenger",
+platform:"Android"
+},
+{
+name:"VLC Android",fa:"وی ال سی اندروید",domain:"videolan.org",
+cat:"رسانه",dev:"VideoLAN",year:"2014",
+desc:"پخش‌کننده فایل‌های صوتی و تصویری گوشی.",
+install:"از Google Play نصب کنید.",
+url:"https://play.google.com/store/apps/details?id=org.videolan.vlc",
+platform:"Android"
+},
+{
+name:"Google Maps",fa:"گوگل مپس",domain:"google.com",
+cat:"نقشه",dev:"Google",year:"2005",
+desc:"نقشه، مسیریابی و جستجوی مکان‌ها.",
+install:"از فروشگاه Google Play نصب کنید.",
+url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps",
+platform:"Android"
+}
+];
+
+const games=[
+{
+name:"Minecraft",fa:"ماینکرفت",domain:"minecraft.net",
+cat:"کامپیوتر",dev:"Mojang Studios",year:"2011",
+desc:"بازی ساخت‌وساز و ماجراجویی در دنیای مکعبی.",
+install:"نسخه رسمی را از سایت Minecraft یا فروشگاه رسمی دریافت کنید.",
+url:"https://www.minecraft.net/",platform:"PC"
+},
+{
+name:"PUBG: Battlegrounds",fa:"پابجی کامپیوتر",domain:"pubg.com",
+cat:"کامپیوتر",dev:"KRAFTON",year:"2017",
+desc:"بازی آنلاین بتل رویال برای کامپیوتر.",
+install:"از Steam یا سایت رسمی بازی دریافت کنید.",
+url:"https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/",platform:"PC"
+},
+{
+name:"Counter-Strike 2",fa:"کانتر استرایک",domain:"steampowered.com",
+cat:"کامپیوتر",dev:"Valve",year:"2023",
+desc:"بازی رقابتی تیراندازی آنلاین.",
+install:"از فروشگاه رسمی Steam دریافت کنید.",
+url:"https://store.steampowered.com/app/730/CounterStrike_2/",platform:"PC"
+},
+{
+name:"Dota 2",fa:"دوتا دو",domain:"steampowered.com",
+cat:"کامپیوتر",dev:"Valve",year:"2013",
+desc:"بازی آنلاین رقابتی و استراتژیک.",
+install:"از Steam دریافت کنید.",
+url:"https://store.steampowered.com/app/570/Dota_2/",platform:"PC"
+},
+{
+name:"Fortnite",fa:"فورتنایت",domain:"fortnite.com",
+cat:"کامپیوتر",dev:"Epic Games",year:"2017",
+desc:"بازی آنلاین بتل رویال و ساخت‌وساز.",
+install:"از Epic Games Launcher دریافت کنید.",
+url:"https://www.fortnite.com/download",platform:"PC"
+},
+{
+name:"GTA V",fa:"جی تی ای پنج",domain:"rockstargames.com",
+cat:"کامپیوتر",dev:"Rockstar Games",year:"2013",
+desc:"بازی جهان‌باز مشهور. بازی تجاری و پولی است.",
+install:"از فروشگاه‌های رسمی Rockstar، Steam یا Epic دریافت کنید.",
+url:"https://store.steampowered.com/app/3240220/Grand_Theft_Auto_V_Enhanced/",platform:"PC"
+},
+{
+name:"Valorant",fa:"ولورانت",domain:"playvalorant.com",
+cat:"کامپیوتر",dev:"Riot Games",year:"2020",
+desc:"بازی رقابتی تاکتیکی و آنلاین.",
+install:"از وب‌سایت رسمی Riot دریافت کنید.",
+url:"https://playvalorant.com/",platform:"PC"
+},
+{
+name:"Call of Duty Warzone",fa:"کالاف دیوتی وارزون",domain:"callofduty.com",
+cat:"کامپیوتر",dev:"Activision",year:"2020",
+desc:"بازی آنلاین بتل رویال.",
+install:"از صفحه رسمی بازی و فروشگاه‌های معتبر دریافت کنید.",
+url:"https://www.callofduty.com/warzone",platform:"PC"
+},
+{
+name:"PUBG Mobile",fa:"پابجی موبایل",domain:"pubgmobile.com",
+cat:"موبایل",dev:"Level Infinite",year:"2018",
+desc:"بازی بتل رویال محبوب برای گوشی‌های هوشمند.",
+install:"از Google Play یا وب‌سایت رسمی بازی دریافت کنید.",
+url:"https://www.pubgmobile.com/",platform:"Android"
+},
+{
+name:"Free Fire",fa:"فری فایر",domain:"ff.garena.com",
+cat:"موبایل",dev:"Garena",year:"2017",
+desc:"بازی بتل رویال موبایلی.",
+install:"از فروشگاه رسمی Google Play دریافت کنید.",
+url:"https://play.google.com/store/apps/details?id=com.dts.freefireth",platform:"Android"
+},
+{
+name:"Call of Duty Mobile",fa:"کالاف دیوتی موبایل",domain:"callofduty.com",
+cat:"موبایل",dev:"Activision",year:"2019",
+desc:"بازی اکشن و تیراندازی برای موبایل.",
+install:"از Google Play یا صفحه رسمی بازی دریافت کنید.",
+url:"https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter",platform:"Android"
+},
+{
+name:"Clash of Clans",fa:"کلش آف کلنز",domain:"supercell.com",
+cat:"موبایل",dev:"Supercell",year:"2012",
+desc:"بازی استراتژیک ساخت دهکده و نبرد گروهی.",
+install:"از Google Play یا سایت رسمی Supercell دریافت کنید.",
+url:"https://play.google.com/store/apps/details?id=com.supercell.clashofclans",platform:"Android"
+},
+{
+name:"Roblox",fa:"روبلاکس",domain:"roblox.com",
+cat:"موبایل",dev:"Roblox Corporation",year:"2006",
+desc:"پلتفرم بازی و تجربه‌های ساخته‌شده توسط کاربران.",
+install:"نسخه رسمی متناسب با دستگاه را دریافت کنید.",
+url:"https://www.roblox.com/download",platform:"PC"
+},
+{
+name:"Mobile Legends",fa:"موبایل لجندز",domain:"mobilelegends.com",
+cat:"موبایل",dev:"Moonton",year:"2016",
+desc:"بازی آنلاین رقابتی چندنفره.",
+install:"از فروشگاه رسمی Google Play دریافت کنید.",
+url:"https://play.google.com/store/apps/details?id=com.mobile.legends",platform:"Android"
+}
+];
+
+function iconURL(item){
+return "https://www.google.com/s2/favicons?domain="+
+encodeURIComponent(item.domain)+"&sz=128";
+}
+
+function makeCard(item,type){
+const card=document.createElement("article");
+card.className="card";
+card.tabIndex=0;
+card.setAttribute("role","button");
+card.setAttribute("aria-label","مشاهده "+item.name);
+
+const img=document.createElement("img");
+img.className="app-icon";
+img.src=iconURL(item);
+img.alt="آیکون "+item.name;
+img.loading="lazy";
+
+const h=document.createElement("h3");
+h.textContent=item.name;
+
+const p=document.createElement("p");
+p.textContent=item.desc;
+
+const bottom=document.createElement("div");
+bottom.className="card-bottom";
+
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent=item.cat;
+
+const more=document.createElement("span");
+more.className="more";
+more.textContent="مشاهده مشخصات ←";
+
+bottom.append(tag,more);
+card.append(img,h,p,bottom);
+
+card.onclick=()=>showDetails(item,type);
+card.onkeydown=e=>{
+if(e.key==="Enter"||e.key===" "){
+e.preventDefault();showDetails(item,type);
+}
+};
+return card;
+}
+
+function draw(list,id,type){
+const grid=document.getElementById(id);
+grid.innerHTML="";
+list.forEach(item=>grid.appendChild(makeCard(item,type)));
+}
+
+function showDetails(item,type){
+const content=document.getElementById("detailContent");
+content.innerHTML="";
+
+const head=document.createElement("div");
+head.className="modal-head";
+
+const img=document.createElement("img");
+img.src=iconURL(item);
+img.alt="آیکون "+item.name;
+
+const titleBox=document.createElement("div");
+const title=document.createElement("h2");
+title.textContent=item.name;
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent=item.cat;
+titleBox.append(title,tag);
+head.append(img,titleBox);
+
+function heading(t){
+const h=document.createElement("h3");
+h.textContent=t;
+content.appendChild(h);
+}
+function paragraph(t){
+const p=document.createElement("p");
+p.textContent=t;
+content.appendChild(p);
+}
+
+content.append(head);
+heading("درباره محصول");
+paragraph(item.desc);
+heading("مشخصات");
+paragraph("سازنده: "+item.dev);
+paragraph("سال انتشار اولیه: "+item.year);
+paragraph("پلتفرم: "+item.platform);
+heading("روش نصب");
+paragraph(item.install);
+
+const a=document.createElement("a");
+a.className="download";
+a.href=item.url;
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.textContent="دریافت از منبع رسمی ↗";
+content.appendChild(a);
+
+const note=document.createElement("p");
+note.className="small";
+note.textContent="نسخه، حجم و شرایط دریافت ممکن است تغییر کند. لینک دریافت به منبع رسمی یا فروشگاه معتبر هدایت می‌شود.";
+content.appendChild(note);
+
+document.getElementById("detailModal").classList.add("show");
+}
+
+function closeModal(){
+document.getElementById("detailModal").classList.remove("show");
+}
+function outsideClose(e){
+if(e.target.id==="detailModal")closeModal();
+}
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeModal();
+});
+
+function searchAll(){
+const q=document.getElementById("searchInput").value.trim().toLowerCase();
+const match=item=>(item.name+" "+item.fa+" "+item.cat+" "+item.desc).toLowerCase().includes(q);
+
+const a=apps.filter(match);
+const b=android.filter(match);
+const g=games.filter(match);
+
+draw(a,"appGrid","app");
+draw(b,"androidGrid","android");
+draw(g,"gameGrid","game");
+
+document.getElementById("appEmpty").style.display=a.length?"none":"block";
+document.getElementById("gameEmpty").style.display=g.length?"none":"block";
+
+document.getElementById("software").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("searchInput").addEventListener("input",searchAll);
+
+function filterApps(){
+const value=document.getElementById("appFilter").value;
+const list=value==="all"?apps:apps.filter(a=>a.cat===value);
+draw(list,"appGrid","app");
+document.getElementById("appEmpty").style.display=list.length?"none":"block";
+}
+
+function filterGames(){
+const value=document.getElementById("gameFilter").value;
+const list=value==="all"?games:games.filter(g=>g.cat===value);
+draw(list,"gameGrid","game");
+document.getElementById("gameEmpty").style.display=list.length?"none":"block";
+}
+
+function resetSearch(){
+document.getElementById("searchInput").value="";
+document.getElementById("appFilter").value="all";
+document.getElementById("gameFilter").value="all";
+draw(apps,"appGrid","app");
+draw(android,"androidGrid","android");
+draw(games,"gameGrid","game");
+document.getElementById("appEmpty").style.display="none";
+document.getElementById("gameEmpty").style.display="none";
+}
+
+document.getElementById("feedbackForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+const name=document.getElementById("visitorName").value.trim();
+const title=document.getElementById("visitorTitle").value.trim();
+const message=document.getElementById("visitorMessage").value.trim();
+
+if(!name||!title||!message)return;
+
+const url=new URL(
+"https://github.com/ahmdymhmdmsdq-cyber/NovaTech/issues/new"
+);
+url.searchParams.set("title",title);
+url.searchParams.set("body",
+"نام فرستنده: "+name+"\n\nپیام:\n"+message);
+
+window.open(url.toString(),"_blank","noopener");
+});
+
+document.getElementById("appCount").textContent=apps.length+android.length;
+document.getElementById("gameCount").textContent=games.length;
+
+draw(apps,"appGrid","app");
+draw(android,"androidGrid","android");
+draw(games,"gameGrid","game");
+</script>
 
 </body>
 </html>
