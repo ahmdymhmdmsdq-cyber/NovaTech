@@ -81,8 +81,8 @@ function renderGrid(type){
 function setupTabs(type,cats){let el=$('#'+type+'Tabs');el.innerHTML=['همه',...cats].map(c=>`<button class="tab ${c==='همه'?'active':''}" data-cat="${c}">${c}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(type==='app')appCat=b.dataset.cat;else gameCat=b.dataset.cat;el.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderGrid(type)})}
 function search(){currentQuery=$('#searchInput').value.trim();renderGrid('app');renderGrid('game');if(currentQuery){let first=all.find(x=>norm([x[0],x[1]].join(' ')).includes(norm(currentQuery)));if(first){document.getElementById(first.type==='app'?'apps':'games').scrollIntoView({behavior:'smooth',block:'start'})}else $('#apps').scrollIntoView({behavior:'smooth'})}}
 // برای فعال‌شدن پاسخ‌گویی واقعی، آدرس Worker امن خود را اینجا قرار بده.
-const NOVA_AI_ENDPOINT = "https://YOUR-WORKER-NAME.workers.dev/api/chat";
-(function setupNovaAI(){
+const NOVA_AI_ENDPOINT = "https://flat-bonus-faa6.ahmdymhmdmsdq.workers.dev/api/chat";
+ (function setupNovaAI(){
  const open=document.getElementById('novaAiOpen'), chat=document.getElementById('novaAiChat'), form=document.getElementById('novaAiForm'), input=document.getElementById('novaAiInput'), messages=document.getElementById('novaAiMessages');
  if(!open||!chat||!form)return;
  const history=[];
